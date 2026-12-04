@@ -1,0 +1,985 @@
+{
+  "date": "2026-12-04",
+  "status": "local_candidate_for_team_review",
+  "branch": "codex/portnov-documents",
+  "base_commit": "51aec4b103da72d62011c13cc8f6d6245a429c94",
+  "remote_main_checked": "51aec4b103da72d62011c13cc8f6d6245a429c94",
+  "backend_reference_commit": "03e8be60a92ef32f964075858f4db6fb79498b48",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 140,
+      "sha256": "8c3ea79d1fc658c972636649259969c14a5a21d67a4c0ac5e938a000abfb47b6"
+    },
+    {
+      "path": "00_Справочные_стандарты_и_методички/DO-178C.pdf",
+      "bytes": 1206452,
+      "sha256": "d1411e892971bb4bd52c51901ce39a5e69218956073e2fde873fa2cb98c38a44"
+    },
+    {
+      "path": "00_Справочные_стандарты_и_методички/КТ-178C.pdf",
+      "bytes": 1578920,
+      "sha256": "44157854f3d5ac106a3f025fed5a26a923ba7d67255bb9ef8e70f3b6f59bed11"
+    },
+    {
+      "path": "00_Справочные_стандарты_и_методички/Методические_указания_МИФИ.pdf",
+      "bytes": 392083,
+      "sha256": "ac40091ed32e17817a8f685c058a3ea2456df3c7e550402bd07050de943f91a0"
+    },
+    {
+      "path": "01_Шаблоны_документов/full_doc_template.tex",
+      "bytes": 10231,
+      "sha256": "fb3ac89c544106607d5c9c07af127577b2b60269953cb9c4d79e159f5a7979ba"
+    },
+    {
+      "path": "02_Техническое_задание/Техническое_задание.pdf",
+      "bytes": 178019,
+      "sha256": "f3c5cd6312c23c6ec1fc9fffbfd70a5f39fd9917d1e7e4a2fb5e67f3edd7d326"
+    },
+    {
+      "path": "02_Техническое_задание/Техническое_задание.tex",
+      "bytes": 109422,
+      "sha256": "5d51f66ed71f1784c1911a2000832a213bb78fb1f3636beacdf45f636606dd6f"
+    },
+    {
+      "path": "03_ПУКПО_План_управления_конфигурацией/ПУКПО.pdf",
+      "bytes": 143837,
+      "sha256": "2f61ba2ef853dc23c9389b44573301e3ebcef9b478d4a01648d09ac2a179c157"
+    },
+    {
+      "path": "03_ПУКПО_План_управления_конфигурацией/ПУКПО.tex",
+      "bytes": 41247,
+      "sha256": "880244af45255c2660072d450f8dc4cde3c21d6c814179a8208f5e67815c8de6"
+    },
+    {
+      "path": "04_Системные_требования/DOC-05_Системные_требования.pdf",
+      "bytes": 243053,
+      "sha256": "3bd66389e7393524fdde3c1e4e6a5d8fa0e01ce0628821c733f61a2abdded504"
+    },
+    {
+      "path": "04_Системные_требования/DOC-05_Системные_требования.tex",
+      "bytes": 211682,
+      "sha256": "566fe1d5765bd9752bc60ccc2b9f8baa001baa655f464ec2e0add1d41acf89bd"
+    },
+    {
+      "path": "04_Системные_требования/Системные_требования.pdf",
+      "bytes": 243053,
+      "sha256": "3bd66389e7393524fdde3c1e4e6a5d8fa0e01ce0628821c733f61a2abdded504"
+    },
+    {
+      "path": "04_Системные_требования/Системные_требования.tex",
+      "bytes": 211682,
+      "sha256": "566fe1d5765bd9752bc60ccc2b9f8baa001baa655f464ec2e0add1d41acf89bd"
+    },
+    {
+      "path": "05_Трассировка/DOC-09_Вклад_Самбьюи.pdf",
+      "bytes": 119439,
+      "sha256": "a12ef90d9209ea4136e01863c45e41b6f7db6df3f8b685b8954a5e83c99bcabe"
+    },
+    {
+      "path": "05_Трассировка/DOC-09_Вклад_Самбьюи.tex",
+      "bytes": 19662,
+      "sha256": "05c25acfabccd132f300eeb1e7e14df161e62d59ed5cb7299948a4e54a40486f"
+    },
+    {
+      "path": "05_Трассировка/DOC-09_Матрица.pdf",
+      "bytes": 124166,
+      "sha256": "a23e4beff1bb5d15bf78a6210df6456f8b350c8c53b7514530cc91367ea24a32"
+    },
+    {
+      "path": "05_Трассировка/DOC-09_Матрица.tex",
+      "bytes": 129349,
+      "sha256": "a4b027a31bd732904305153545cbd0bbcd669d23c56afff9a27dddc954153d46"
+    },
+    {
+      "path": "05_Трассировка/README.md",
+      "bytes": 559,
+      "sha256": "b6cf4a524e1420030002959f184032b907dcbfa7a06ad3c6a4d3c82bc096d09d"
+    },
+    {
+      "path": "06_Процедура_формальной_инспекции/Процедура_формальной_инспекции.pdf",
+      "bytes": 235623,
+      "sha256": "6a222cb259ea62d5edd9be6ff5bf66c32d970db8c4fdf014a77d7d42d7a0efbe"
+    },
+    {
+      "path": "06_Процедура_формальной_инспекции/Процедура_формальной_инспекции.tex",
+      "bytes": 54716,
+      "sha256": "4890b8717a844f74b967feb9d09c4d1d228f96a1057481ee0f7edfeef5e8fe1b"
+    },
+    {
+      "path": "07_Программные_требования/DOC-06.2_Сессии_задач_и_планировщик.pdf",
+      "bytes": 159557,
+      "sha256": "36e6f99b14e2a24df0b81580738cf216dc7a0c8a6e5a6edc6256e570196ea3a6"
+    },
+    {
+      "path": "07_Программные_требования/DOC-06.2_Сессии_задач_и_планировщик.tex",
+      "bytes": 107185,
+      "sha256": "8805c0ab31e149209d9bad05012264331b49e7faa7b3222aeaeffe0c9080aa73"
+    },
+    {
+      "path": "07_Программные_требования/DOC-06.3_Ранцевые_криптосистемы.pdf",
+      "bytes": 116370,
+      "sha256": "358fd64cbd93ca48a4cecc14f685cb13c6a5c98c2abd6abc84d4642ac1ef425a"
+    },
+    {
+      "path": "07_Программные_требования/DOC-06.3_Ранцевые_криптосистемы.tex",
+      "bytes": 63634,
+      "sha256": "8b18d611f7829bfda9c114c564df6815555c3a46dbdcdc8fc40b6d7013b1be79"
+    },
+    {
+      "path": "07_Программные_требования/DOC-06.5_Эль-Гамаль_и_матбиблиотека.pdf",
+      "bytes": 122694,
+      "sha256": "686f30301fd5b5e998277b579f1f0c22ee097947a0e1bbd1759053b90cc23acb"
+    },
+    {
+      "path": "07_Программные_требования/DOC-06.5_Эль-Гамаль_и_матбиблиотека.tex",
+      "bytes": 37170,
+      "sha256": "81ca7169384648674b66effd466e65e686aa9974b272662990f94abdd2f1409d"
+    },
+    {
+      "path": "07_Программные_требования/DOC-06.6_Конфигурации_и_модерация.pdf",
+      "bytes": 165876,
+      "sha256": "8119dbc0e8cb8204fc3011e4fb0d4092b4fa54e6ab793aa4ed8b0201a9a95c7e"
+    },
+    {
+      "path": "07_Программные_требования/DOC-06.6_Конфигурации_и_модерация.tex",
+      "bytes": 46909,
+      "sha256": "719e376f323ac29bae47eb0f009e652ed1294bd931b27dc23d588f98b6572b5c"
+    },
+    {
+      "path": "07_Программные_требования/DOC-06_Программные_требования.pdf",
+      "bytes": 493747,
+      "sha256": "30ee96eeef3415a4cbfd406f38ea991b3ca09c7dd3c83e59f5bf8179f64cd3ff"
+    },
+    {
+      "path": "07_Программные_требования/DOC-06_Программные_требования.tex",
+      "bytes": 203296,
+      "sha256": "d11399dbd4d6b5b5db32139cc73a1232f47c5c89137eaef18a9cfbda66338918"
+    },
+    {
+      "path": "07_Программные_требования/README.md",
+      "bytes": 545,
+      "sha256": "e00e045f6531c4a845e308e2970caee12deb149fa20b7239e4684c233b146f17"
+    },
+    {
+      "path": "08_Протоколы_формальных_инспекций/DOC-13.3_Протокол_ФИ-СТ.pdf",
+      "bytes": 75312,
+      "sha256": "af810692b02eab1cbdf82fab3668795a516c805020ef08c78fd6e6f6b0e8381e"
+    },
+    {
+      "path": "08_Протоколы_формальных_инспекций/DOC-13.3_Протокол_ФИ-СТ.tex",
+      "bytes": 15863,
+      "sha256": "58792157a58a56ae17071190d3b68b5cc64ecd1c7cbee8440486a09ee574a8db"
+    },
+    {
+      "path": "08_Протоколы_формальных_инспекций/DOC-13.4_Подготовка_ФИ-SWR.pdf",
+      "bytes": 91588,
+      "sha256": "9caabcabac736d1b984cbc095c1f7e75db7e6bbb9952e4666e0847aeb165fc22"
+    },
+    {
+      "path": "08_Протоколы_формальных_инспекций/DOC-13.4_Подготовка_ФИ-SWR.tex",
+      "bytes": 14781,
+      "sha256": "f4f700d5fa3925d910ca0b15375e3779610b46164b3342f851ff2ba1a4d19d41"
+    },
+    {
+      "path": "08_Протоколы_формальных_инспекций/DOC-13.4_Рецензия_Георгиева.pdf",
+      "bytes": 85757,
+      "sha256": "dc00827d8008b49520673372805a0eeaf2387b396daedef345b246ce986c1a42"
+    },
+    {
+      "path": "08_Протоколы_формальных_инспекций/DOC-13.4_Рецензия_Георгиева.tex",
+      "bytes": 14013,
+      "sha256": "86707971b25fe28f294bc72c88df25a6c53a7c65ec520d9921622f7f0c87cd38"
+    },
+    {
+      "path": "08_Протоколы_формальных_инспекций/DOC-13.5_Протокол_ФИ-АРХ-API.pdf",
+      "bytes": 111746,
+      "sha256": "e846aba8177f3b5c8ee1d3b28636efa9ccb4ce9a5b242e30bd5d09928bc987d2"
+    },
+    {
+      "path": "08_Протоколы_формальных_инспекций/DOC-13.5_Протокол_ФИ-АРХ-API.tex",
+      "bytes": 23788,
+      "sha256": "92a39970debf5c3755b62e28c131f25cfc3a7c9bab47a88818de495846f5165e"
+    },
+    {
+      "path": "08_Протоколы_формальных_инспекций/DOC-13.6_Подготовка_ФИ-TRACE-VER.pdf",
+      "bytes": 82187,
+      "sha256": "cde032caf10572343223b077353da13e7bca27ce0b331b3d9212ef4bc2c97a78"
+    },
+    {
+      "path": "08_Протоколы_формальных_инспекций/DOC-13.6_Подготовка_ФИ-TRACE-VER.tex",
+      "bytes": 12826,
+      "sha256": "71e59bba31dbbe0ade6fac53ed1fbb28b7bd8954377acdddc2cb5d97754bb7b7"
+    },
+    {
+      "path": "08_Протоколы_формальных_инспекций/README.md",
+      "bytes": 592,
+      "sha256": "0740ac4283a58079cdc7243383024be676b2cf81f9cd96550ed8692ebe6ebae7"
+    },
+    {
+      "path": "09_Архитектура_и_API/DOC-07_Архитектура.pdf",
+      "bytes": 129080,
+      "sha256": "b05015e9e1789bfde6bbe12589517c2382c8432c3caff55e12c003c19302bacb"
+    },
+    {
+      "path": "09_Архитектура_и_API/DOC-07_Архитектура.tex",
+      "bytes": 59028,
+      "sha256": "e52fac58f6303762deb2afa297a45194f10b4245e7b5a447973cab0a94033bbd"
+    },
+    {
+      "path": "09_Архитектура_и_API/DOC-08_Справочник_API.pdf",
+      "bytes": 203680,
+      "sha256": "341993146c03fe8dc63b54ff681720c6b5d42b63afa6a659d9938fc172595ba5"
+    },
+    {
+      "path": "09_Архитектура_и_API/DOC-08_Справочник_API.tex",
+      "bytes": 145369,
+      "sha256": "86d08c4d5e933312e01fe80f1a60be7f2120da7ca1ae4e4379a7935cf56598d7"
+    },
+    {
+      "path": "09_Архитектура_и_API/README.md",
+      "bytes": 587,
+      "sha256": "8f8834edd0a9a63176f850ec1cb2a2094ffbf7d6b8d017a42f1d02d322c7e597"
+    },
+    {
+      "path": "10_Верификация_и_тестирование/DOC-10_План_верификации.pdf",
+      "bytes": 272662,
+      "sha256": "e068b4321cc69daa6f003e54e0911d09b05f08b4ecd3d2a8d1c97efbd9de5d11"
+    },
+    {
+      "path": "10_Верификация_и_тестирование/DOC-10_План_верификации.tex",
+      "bytes": 255631,
+      "sha256": "96c867411c88e5bd838051072790a6c48e0f1970e5698f4eabd768563f99e9fc"
+    },
+    {
+      "path": "10_Верификация_и_тестирование/README.md",
+      "bytes": 647,
+      "sha256": "fb6b8124117eaff7a7b23fee0930fb796a7110dac4a0459588bb783ee6278f3d"
+    },
+    {
+      "path": "11_Исходный_код/README.md",
+      "bytes": 438,
+      "sha256": "e230d9bec17d71d05fb0bb814920ab4af62bcc43fc184bc2f9743a69023aec93"
+    },
+    {
+      "path": "12_Прочее/DOC-14_Покрытие.pdf",
+      "bytes": 97837,
+      "sha256": "3107d6fe388f9abacc78c3897b2f45a820f62f69e804237851118481cfb1f6db"
+    },
+    {
+      "path": "12_Прочее/DOC-14_Покрытие.tex",
+      "bytes": 18388,
+      "sha256": "29063b487a6a7b9fc5a9083d30a35a75d72c070a35a50485046356f779f795ef"
+    },
+    {
+      "path": "12_Прочее/Описание_назначения_документов.pdf",
+      "bytes": 167416,
+      "sha256": "5dfc6b9b2f28497e364486aca7a8a54f4ed9e847d54eb20f284153e386f0cc9e"
+    },
+    {
+      "path": "12_Прочее/Описание_назначения_документов.tex",
+      "bytes": 24617,
+      "sha256": "91a9c415a2395d9a85f15e652ad7eaa47d405eb00f3649cc9c16edce5dc67191"
+    },
+    {
+      "path": "README.md",
+      "bytes": 18860,
+      "sha256": "fcd6126243bc08f08265a901efc3520f9af07ee9712b19890cc035a6626ac565"
+    },
+    {
+      "path": "docs/02_Общие_соглашения/Глоссарий.md",
+      "bytes": 15393,
+      "sha256": "6ad523165b80dedd67826b3e666b1a03e6caadda96b8c0b123a3a9dbe7594e86"
+    },
+    {
+      "path": "docs/02_Общие_соглашения/Глоссарий.pdf",
+      "bytes": 80307,
+      "sha256": "d2b2ac4fa3713893d4f2340895dea90679f40cd1b6d69e6379085fb18c4b8624"
+    },
+    {
+      "path": "docs/02_Общие_соглашения/Глоссарий.tex",
+      "bytes": 21252,
+      "sha256": "73ef079c233f5f33275ec65d205bcc9b2fb48257b99645e6b6adb800dcac3055"
+    },
+    {
+      "path": "docs/02_Общие_соглашения/Методика_идентификаторов.md",
+      "bytes": 8332,
+      "sha256": "94777a1e37b3eff330359556db7e121d98277aa18a044089299aeb94bd887d8b"
+    },
+    {
+      "path": "docs/02_Общие_соглашения/Методика_идентификаторов.pdf",
+      "bytes": 71166,
+      "sha256": "f894956f4914a94fd42b94f62ffd1470af5ead6fee42ecb22ffcb74113272043"
+    },
+    {
+      "path": "docs/02_Общие_соглашения/Методика_идентификаторов.tex",
+      "bytes": 13906,
+      "sha256": "1ced000de20a8d0b2383edf6a03e5eb25356ae592dd05654f2b779c4fcb53871"
+    },
+    {
+      "path": "docs/02_Техническое_задание/DOC-02_Техническое_задание.md",
+      "bytes": 93005,
+      "sha256": "e739ca569cc029c99a95ef5167211a62d0fed40c81ecdf67564c960fc7c3d2f8"
+    },
+    {
+      "path": "docs/02_Техническое_задание/DOC-02_Техническое_задание.pdf",
+      "bytes": 178011,
+      "sha256": "7e4e753e48fcbe027b0260d55f20a9baf24d93607e9234aaa1c491bb503a2a85"
+    },
+    {
+      "path": "docs/02_Техническое_задание/DOC-02_Техническое_задание.tex",
+      "bytes": 109441,
+      "sha256": "701701f9b3c8da5069972e19e2bb35979c371283451019dbff0ca64915e0b1fd"
+    },
+    {
+      "path": "docs/03_Карточки_доменов/Сессии_задач.md",
+      "bytes": 16266,
+      "sha256": "df8c9049f09fce482bfd02f6e56d610e17e93a8ecd626f676c9cea9c42b1d012"
+    },
+    {
+      "path": "docs/03_Карточки_доменов/Сессии_задач.pdf",
+      "bytes": 78711,
+      "sha256": "5948776b911f792b3b4bed48faa48f2c08f88bded061cc174093e1eb1b707a7c"
+    },
+    {
+      "path": "docs/03_Карточки_доменов/Сессии_задач.tex",
+      "bytes": 22887,
+      "sha256": "4314fa9e5c934440aaf3aa81ff1faa3e6966b2717dde9384b8a222738d3be0ad"
+    },
+    {
+      "path": "docs/03_ПУКПО_План_управления_конфигурацией/DOC-03_ПУКПО.md",
+      "bytes": 30287,
+      "sha256": "1a0cd7d1b436d401e6da966870da0f5bd10bb741f23173216efd3ff134311a66"
+    },
+    {
+      "path": "docs/03_ПУКПО_План_управления_конфигурацией/DOC-03_ПУКПО.pdf",
+      "bytes": 143947,
+      "sha256": "f8353a127b1795f4485a170c98ac9266d170a6c03690809e8acd73bec2b2ccb8"
+    },
+    {
+      "path": "docs/03_ПУКПО_План_управления_конфигурацией/DOC-03_ПУКПО.tex",
+      "bytes": 41269,
+      "sha256": "c47fcd3b91a40d67943e8ae9dbd4673df336b81183dc7886c93696ffd540ae77"
+    },
+    {
+      "path": "docs/04_Системные_требования/DOC-05_Системные_требования.md",
+      "bytes": 34672,
+      "sha256": "82625fdfd2b162473c862bdd7d96482ca16fd70b8ac4505a9ed8f724deca5a5c"
+    },
+    {
+      "path": "docs/04_Системные_требования/DOC-05_Системные_требования.pdf",
+      "bytes": 243095,
+      "sha256": "812dbe7d3c9a4537ae3ded257849bc14f703e2905b03ca2f37301197065dbe10"
+    },
+    {
+      "path": "docs/04_Системные_требования/DOC-05_Системные_требования.tex",
+      "bytes": 212684,
+      "sha256": "ebf9ef05b7abb18abb880d63d01c61845ef594bb543d22d2291a9a340aaed70b"
+    },
+    {
+      "path": "docs/04_Системные_требования/Интеграция.md",
+      "bytes": 19893,
+      "sha256": "0e182d6680db470f0752d1be893ea1e7b49907a953881ef09f62121781399648"
+    },
+    {
+      "path": "docs/04_Системные_требования/Платформенные_и_предметные_требования.md",
+      "bytes": 69595,
+      "sha256": "c5f97f5c106bbf79de7bd5bc3c11d52c09fea7bff1e786b64101f9fb36466d8d"
+    },
+    {
+      "path": "docs/04_Системные_требования/Ранцевые_задачи.md",
+      "bytes": 32990,
+      "sha256": "56d18055d44b9494ecc178c27262e778fb6add849fda66fde3aef9938c915fb6"
+    },
+    {
+      "path": "docs/04_Системные_требования/Сессии_задач.md",
+      "bytes": 20399,
+      "sha256": "adf02e0f56f614dbef882d7ce505bdf7d8c4bac46531279b6cbc78726ffaeb8a"
+    },
+    {
+      "path": "docs/05_Трассировка/DOC-09_Вклад_Самбьюи.csv",
+      "bytes": 14773,
+      "sha256": "3e3d6d35aeea1977cff5d2e765ee9062bb3ff370bec9a987a6b51d6bf8705a08"
+    },
+    {
+      "path": "docs/05_Трассировка/DOC-09_Вклад_Самбьюи.md",
+      "bytes": 14000,
+      "sha256": "b35bc548c90b5cf969df548ab81ba9b0d8f717c646e19eae53cc98592591ed20"
+    },
+    {
+      "path": "docs/05_Трассировка/DOC-09_Вклад_Самбьюи.pdf",
+      "bytes": 119439,
+      "sha256": "a7f8d6a9cb6300649c4b2a5884e9cf2a8a32f9eb8efdf4f203ced4fc466cba95"
+    },
+    {
+      "path": "docs/05_Трассировка/DOC-09_Вклад_Самбьюи.tex",
+      "bytes": 19662,
+      "sha256": "05c25acfabccd132f300eeb1e7e14df161e62d59ed5cb7299948a4e54a40486f"
+    },
+    {
+      "path": "docs/05_Трассировка/DOC-09_Матрица.csv",
+      "bytes": 244010,
+      "sha256": "7f0dfef0bc7fa539e875277707b260e0bfa6ff35b103f14fa3b81a2463e75ce3"
+    },
+    {
+      "path": "docs/05_Трассировка/DOC-09_Матрица.md",
+      "bytes": 110322,
+      "sha256": "c22e6269c35738d32d99b279469369bc29cea1da37c3f71a2ce65a106bd87b73"
+    },
+    {
+      "path": "docs/05_Трассировка/DOC-09_Матрица.pdf",
+      "bytes": 124166,
+      "sha256": "49a024644ce8679be7aff7564ffc0a4d089ed93a06312059b3ba2ee1d85f6c72"
+    },
+    {
+      "path": "docs/05_Трассировка/DOC-09_Матрица.tex",
+      "bytes": 129349,
+      "sha256": "a4b027a31bd732904305153545cbd0bbcd669d23c56afff9a27dddc954153d46"
+    },
+    {
+      "path": "docs/07_Программные_требования/DOC-06.2_Сессии_задач_и_планировщик.md",
+      "bytes": 46658,
+      "sha256": "969643a8d715619f26fe23d71689d499248994e2215395c891c238b6d13ff5ac"
+    },
+    {
+      "path": "docs/07_Программные_требования/DOC-06.2_Сессии_задач_и_планировщик.pdf",
+      "bytes": 159558,
+      "sha256": "7184339aa1bc615b95f1db067145873b52c171fdea10941cdfadf32558c1e8fa"
+    },
+    {
+      "path": "docs/07_Программные_требования/DOC-06.2_Сессии_задач_и_планировщик.tex",
+      "bytes": 107193,
+      "sha256": "6325b2766b55921d4a6e95c5b030fa5aafc4ab2b567fcb79c080bfb5c12f457d"
+    },
+    {
+      "path": "docs/07_Программные_требования/DOC-06.3_Ранцевые_криптосистемы.md",
+      "bytes": 45993,
+      "sha256": "d363c568a053a57af844cba189550f48d104db775585b3d4f87b5dc59e51c778"
+    },
+    {
+      "path": "docs/07_Программные_требования/DOC-06.3_Ранцевые_криптосистемы.pdf",
+      "bytes": 116370,
+      "sha256": "8ef45f9e0de334914974b8d6a262a5aaec62d7114c3ed54a6140f402240c6c61"
+    },
+    {
+      "path": "docs/07_Программные_требования/DOC-06.3_Ранцевые_криптосистемы.tex",
+      "bytes": 63634,
+      "sha256": "8b18d611f7829bfda9c114c564df6815555c3a46dbdcdc8fc40b6d7013b1be79"
+    },
+    {
+      "path": "docs/07_Программные_требования/DOC-06.5_Эль-Гамаль_и_матбиблиотека.md",
+      "bytes": 25123,
+      "sha256": "fcc1198d08e7dde372c32d8e3d4be1a4cd6de88c96049d8df92b82f8d547ea72"
+    },
+    {
+      "path": "docs/07_Программные_требования/DOC-06.5_Эль-Гамаль_и_матбиблиотека.pdf",
+      "bytes": 122694,
+      "sha256": "98ed3444fa4151f73eed2675c4c1c324a387e15307bae0ed1382a3be2e1ab76f"
+    },
+    {
+      "path": "docs/07_Программные_требования/DOC-06.5_Эль-Гамаль_и_матбиблиотека.tex",
+      "bytes": 37170,
+      "sha256": "81ca7169384648674b66effd466e65e686aa9974b272662990f94abdd2f1409d"
+    },
+    {
+      "path": "docs/07_Программные_требования/DOC-06.6_Конфигурации_и_модерация.md",
+      "bytes": 16050,
+      "sha256": "5e58cf399bc0bc8cd38b2d7ff259e2f736d788ba68cf8762281d80e663817f05"
+    },
+    {
+      "path": "docs/07_Программные_требования/DOC-06.6_Конфигурации_и_модерация.pdf",
+      "bytes": 165890,
+      "sha256": "9421c5d8588355b5afa66eaa54a129ccb6f0c707bf268b6e1aa3e7a66319dbcc"
+    },
+    {
+      "path": "docs/07_Программные_требования/DOC-06.6_Конфигурации_и_модерация.tex",
+      "bytes": 46917,
+      "sha256": "f3ad22f2b0ed507364c25e611e29af1cd16e598875ba10fb07675683d4de6a1a"
+    },
+    {
+      "path": "docs/07_Программные_требования/DOC-06_Программные_требования.md",
+      "bytes": 60237,
+      "sha256": "f6370f782b7429d309dfdcc3e04cec6432ef5b6f5a9ce24ecc63c635d967d662"
+    },
+    {
+      "path": "docs/07_Программные_требования/DOC-06_Программные_требования.pdf",
+      "bytes": 493823,
+      "sha256": "00c98315af0c9ec8c4374de2c694b77f967a0d6f17c4f572b762d5303bf58548"
+    },
+    {
+      "path": "docs/07_Программные_требования/DOC-06_Программные_требования.tex",
+      "bytes": 203340,
+      "sha256": "dc2e6193ba9c1eb7dd25d26dd6e0688e5f237df03fa9b65cb4701ca9f860c009"
+    },
+    {
+      "path": "docs/07_Программные_требования/Контракты_сессий.md",
+      "bytes": 30465,
+      "sha256": "8a69b50a085e29634ecc33eedec14a20e49f0fb7929765594799acb7ed390d47"
+    },
+    {
+      "path": "docs/07_Программные_требования/Конфигурации_и_модерация.md",
+      "bytes": 22752,
+      "sha256": "80b000aa0505accc144efeaeabf434f041caac8d864e71be282491bc4ae45824"
+    },
+    {
+      "path": "docs/07_Программные_требования/Модель_данных.md",
+      "bytes": 33255,
+      "sha256": "7f013110875ffb05cfb637a0964799642288763d4b448e0cb02d402dc8afd31f"
+    },
+    {
+      "path": "docs/07_Программные_требования/Программные_требования_платформы.md",
+      "bytes": 42365,
+      "sha256": "a430d7c999b2d29415069cde813dab5fd08660d0bb50e98ed1278a0a2abdcae0"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.1_Протокол_ФИ-ТЗ.md",
+      "bytes": 6232,
+      "sha256": "caaffe07996ce85bcd194f85e3bb44dfdcef9959c66b1b2b8b6aece88b5e4cd8"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.3_Протокол_ФИ-СТ.md",
+      "bytes": 9695,
+      "sha256": "d42cbe62ddfaef999c709355d132a8d7c77a42d210d59310e3adb19bbe414995"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.3_Протокол_ФИ-СТ.pdf",
+      "bytes": 75319,
+      "sha256": "340c4bf2b3d76e84be728bd8d887314142aa01bb2cffa48a13d192f25d89db0b"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.3_Протокол_ФИ-СТ.tex",
+      "bytes": 15877,
+      "sha256": "009b067215eecd758fa4f43ce5508b3be3bdeed1dfd87cd6724337946beb117a"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.4_Подготовка_ФИ-SWR.md",
+      "bytes": 8020,
+      "sha256": "58be0c10a4d4cf48a6c56e61b015f6908d48a4cf83662703ad81e3a40b872e7a"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.4_Подготовка_ФИ-SWR.pdf",
+      "bytes": 91588,
+      "sha256": "87a14b593cdab1b72fa37619aac94d4d03a8f50cc68aa0fd26548d8710939bbd"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.4_Подготовка_ФИ-SWR.tex",
+      "bytes": 14781,
+      "sha256": "f4f700d5fa3925d910ca0b15375e3779610b46164b3342f851ff2ba1a4d19d41"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.4_Рецензия_Георгиева.md",
+      "bytes": 8358,
+      "sha256": "cac2613f9285955cdee8b31cb12376cbbf938a6485bfdda6818ad68bc0a087ad"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.4_Рецензия_Георгиева.pdf",
+      "bytes": 85757,
+      "sha256": "d1d1b34d0ef8ee925b0ee0b478a7e739f040a71ec41784134026b884a03850a9"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.4_Рецензия_Георгиева.tex",
+      "bytes": 14013,
+      "sha256": "86707971b25fe28f294bc72c88df25a6c53a7c65ec520d9921622f7f0c87cd38"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.5_Протокол_ФИ-АРХ-API.md",
+      "bytes": 15905,
+      "sha256": "c98f6518f7fb11ea5b7cdbd3577b89312e64be9bcf8cd733867cc7dc19326ceb"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.5_Протокол_ФИ-АРХ-API.pdf",
+      "bytes": 111752,
+      "sha256": "d662c0f780af1e21df73a53a1daade4a1a91a1027734a06cc423698c5d869e28"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.5_Протокол_ФИ-АРХ-API.tex",
+      "bytes": 23791,
+      "sha256": "52250e9a5d6b5ac3eca5d98a93b4efb0347536735f481fbb572f2840f6fbd761"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.6_Подготовка_ФИ-TRACE-VER.md",
+      "bytes": 6659,
+      "sha256": "0a2b3252b7167b7df3073d8a21fafe26eb14475794f095c7db7f141741b64366"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.6_Подготовка_ФИ-TRACE-VER.pdf",
+      "bytes": 82187,
+      "sha256": "b677133bddeb9cd9cad10dfdaaf51c9e2b6e8eae367ee6969af1489a43932fd0"
+    },
+    {
+      "path": "docs/08_Протоколы_формальных_инспекций/DOC-13.6_Подготовка_ФИ-TRACE-VER.tex",
+      "bytes": 12826,
+      "sha256": "71e59bba31dbbe0ade6fac53ed1fbb28b7bd8954377acdddc2cb5d97754bb7b7"
+    },
+    {
+      "path": "docs/09_Архитектура_и_API/DOC-07_Архитектура.md",
+      "bytes": 47830,
+      "sha256": "9cb3b4432b22fb113209456b7816ee177084f4bdb3c76efd2a64b43a463cd4a7"
+    },
+    {
+      "path": "docs/09_Архитектура_и_API/DOC-07_Архитектура.pdf",
+      "bytes": 129071,
+      "sha256": "7998a775702607e56b60b49c870e5992d7bdddd21a31d06ebdceffd98b7339b2"
+    },
+    {
+      "path": "docs/09_Архитектура_и_API/DOC-07_Архитектура.tex",
+      "bytes": 59076,
+      "sha256": "0fd4189334e4e33ef04305d12baab9009d0ccbf5b59525ea7b7674bd579e9681"
+    },
+    {
+      "path": "docs/09_Архитектура_и_API/DOC-08_API_сессий.md",
+      "bytes": 27298,
+      "sha256": "32317d241b87ac3596f0b2e724f81f2bf72b7803694ba8264f2b02544433526b"
+    },
+    {
+      "path": "docs/09_Архитектура_и_API/DOC-08_Справочник_API.md",
+      "bytes": 86695,
+      "sha256": "bd1bea815fdb59d748f02b816ea9bae86e9d465cf35ba09cc8b4ee22d7e62ed7"
+    },
+    {
+      "path": "docs/09_Архитектура_и_API/DOC-08_Справочник_API.pdf",
+      "bytes": 203670,
+      "sha256": "e8d25c59ea33a682e57f5ab7d7aac519c929a2f3d3562f02961539eb941720c1"
+    },
+    {
+      "path": "docs/09_Архитектура_и_API/DOC-08_Справочник_API.tex",
+      "bytes": 145441,
+      "sha256": "17ccd83859a4f258757ac54575b926aebb81e83ceeaf632aa6a46330554452fd"
+    },
+    {
+      "path": "docs/10_Верификация_и_тестирование/DOC-10_Верификация_сессий.md",
+      "bytes": 57175,
+      "sha256": "4ba343e54a5deff792d9decf4962b9c956179c85ee518f70749e4d9e84b72654"
+    },
+    {
+      "path": "docs/10_Верификация_и_тестирование/DOC-10_План_верификации.md",
+      "bytes": 143605,
+      "sha256": "c0ff9fbaf3ba5ef4a13bcb33363d1e7087230495f01b46d9b999505e6c24b8d0"
+    },
+    {
+      "path": "docs/10_Верификация_и_тестирование/DOC-10_План_верификации.pdf",
+      "bytes": 272660,
+      "sha256": "271294e9d70e19869c7bbcadf9ed606b63caae4328f57deb53211981cd09a258"
+    },
+    {
+      "path": "docs/10_Верификация_и_тестирование/DOC-10_План_верификации.tex",
+      "bytes": 255688,
+      "sha256": "e1e7037ec8a0ed75b53972e8ae1c61ac694170b24208dd4980f94a7c04ae0940"
+    },
+    {
+      "path": "docs/12_Прочее/DOC-14_Покрытие.md",
+      "bytes": 11139,
+      "sha256": "14ec28cdf5e092861cc2bece795bf8b6d09f382aed5521b79cb5f22c7e14372a"
+    },
+    {
+      "path": "docs/12_Прочее/DOC-14_Покрытие.pdf",
+      "bytes": 97838,
+      "sha256": "8b10b7e9881a52615cd3fb23278b1a4c7427b63277c5d221c9894212cccb58c1"
+    },
+    {
+      "path": "docs/12_Прочее/DOC-14_Покрытие.tex",
+      "bytes": 18388,
+      "sha256": "29063b487a6a7b9fc5a9083d30a35a75d72c070a35a50485046356f779f795ef"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 25085,
+      "sha256": "892bbaa06f3ff7a4e3b7bbeb65f4ae3473a7e8d2427b6df727cb75c6a5ea72f5"
+    },
+    {
+      "path": "docs/assets/model/build_er.py",
+      "bytes": 5953,
+      "sha256": "75e8e6ae4119d00b22fddaa38dd5184a99c8a05097bfd5d2e129ba0c61e67c56"
+    },
+    {
+      "path": "docs/assets/model/er-core.pdf",
+      "bytes": 35340,
+      "sha256": "22c14e80c0ba38ead78d0a09ad4da3e9ac4db78837e24e69076de144babe92c4"
+    },
+    {
+      "path": "docs/assets/model/er-core.png",
+      "bytes": 160253,
+      "sha256": "fca66bd6ce77afa024fbbd202204812b07d0076f0564cd074b74f4e7f6d109e1"
+    },
+    {
+      "path": "docs/assets/model/er-core.svg",
+      "bytes": 17642,
+      "sha256": "a65e5529828351759aced9e7e49b6792358a2e59f6736b83c81c1c724d9d4200"
+    },
+    {
+      "path": "docs/assets/model/er-operations.pdf",
+      "bytes": 34513,
+      "sha256": "0b1368e8ca872ecfa0243f52c4a2f353f223aae1ee6fc35eba741690d69a5d52"
+    },
+    {
+      "path": "docs/assets/model/er-operations.png",
+      "bytes": 156089,
+      "sha256": "55af0e71415648e3f122424d5cddec76474c783407c6179d407ff69cc7f8ca5f"
+    },
+    {
+      "path": "docs/assets/model/er-operations.svg",
+      "bytes": 12761,
+      "sha256": "71ee1773c6d4a7596d1b874fed13fdf6b28c3752facc50771dd72c9c8ed5ce41"
+    },
+    {
+      "path": "docs/assets/model/er-publication.pdf",
+      "bytes": 36675,
+      "sha256": "6142e77781b37cc2cfc86aa6b27cc71f61fc46dd87c51e884bae207c241594c3"
+    },
+    {
+      "path": "docs/assets/model/er-publication.png",
+      "bytes": 189096,
+      "sha256": "730de5122a4e6794f95c77dd50ffe5102ac0a8b595de38c24be943d7b8233aaf"
+    },
+    {
+      "path": "docs/assets/model/er-publication.svg",
+      "bytes": 16088,
+      "sha256": "bf741318a41a7f4fbb7515494a1bc5adae7143b0f3bbb51324a91e7093095e0b"
+    },
+    {
+      "path": "docs/build_pdf.py",
+      "bytes": 32175,
+      "sha256": "6eae380a2ae27b4efe2d57753ffb40c6f49f69480564d693a427bac97417e41b"
+    },
+    {
+      "path": "docs/latex/document.tex",
+      "bytes": 3487,
+      "sha256": "58a04cfde49b5755d2b34244ecdb7f6ac33cb91e6b213a6867aca87dc604f1bc"
+    },
+    {
+      "path": "mephi-samoleti.iml",
+      "bytes": 307,
+      "sha256": "ed792358acaf61ea90ed584da81852307bbd4715f8a64d816439f7a711576239"
+    },
+    {
+      "path": "notes/README.md",
+      "bytes": 694,
+      "sha256": "2e976854e94e3a7dd565395c0eda6bb485d767c94baa0a739f958bd0ea574cc1"
+    },
+    {
+      "path": "notes/api/endpoints.md",
+      "bytes": 12324,
+      "sha256": "1c9f0bc8c4b5a77904a21361d90ca2c06df8d4581b4390fbd16c16982a02ae3c"
+    },
+    {
+      "path": "notes/domains/auth.md",
+      "bytes": 8575,
+      "sha256": "01792390178ee955fe77fe18c1643ea91441e8cb4983c764f0e5ee9c154aeb26"
+    },
+    {
+      "path": "notes/domains/backdoor.md",
+      "bytes": 6299,
+      "sha256": "6eb58c1e6ce8ed5ef8c495230ea2127db47d0cb3083cc3cbcfb971f03d844f2e"
+    },
+    {
+      "path": "notes/domains/backpack.md",
+      "bytes": 9581,
+      "sha256": "8b7fc606b9cf915c8abceb5b18a0d97090051a7e62647fc15489c410afe1f9b1"
+    },
+    {
+      "path": "notes/domains/configurations.md",
+      "bytes": 8772,
+      "sha256": "f4aee110f71214d4224d6b19ef731c7fa1d430aae56d1dd4c393c10cc750a8c4"
+    },
+    {
+      "path": "notes/domains/elgamal.md",
+      "bytes": 9129,
+      "sha256": "d26ea0dcebb162c34dd4c27e24387e36268f48a8d11e939cfe75d171cb486361"
+    },
+    {
+      "path": "notes/domains/sessions.md",
+      "bytes": 7884,
+      "sha256": "bebe0f7aa7a902eca9457fcbf3e63065ee8941150be3676db77a5db09c20d07b"
+    },
+    {
+      "path": "notes/domains/Сессии_задач.pdf",
+      "bytes": 78705,
+      "sha256": "6c585bfaa885d6fa19c8551bdea804c040299cb883660ef6a290410082fd1f3e"
+    },
+    {
+      "path": "notes/domains/Сессии_задач.tex",
+      "bytes": 22857,
+      "sha256": "b2351c2b2050149cf43f199737736e342768baa23860fb35b109c52c36e82972"
+    },
+    {
+      "path": "notes/methodology/id-methodology.md",
+      "bytes": 31027,
+      "sha256": "312cf9c6deb27f24f014dae23e9cb9e424bcee79eafe879e6f1264a0c6d60a44"
+    },
+    {
+      "path": "notes/methodology/Глоссарий.pdf",
+      "bytes": 80294,
+      "sha256": "a681ffec6c7cb7a066eea938ac79fa2ee99a2a593a51357ce20483888f5fe834"
+    },
+    {
+      "path": "notes/methodology/Глоссарий.tex",
+      "bytes": 21187,
+      "sha256": "9e8fa14238d5980881879110a1cf8e5a99d6ec126eea43e5c9144face29a3ed3"
+    },
+    {
+      "path": "notes/methodology/Методика_идентификаторов.pdf",
+      "bytes": 71164,
+      "sha256": "08a1f0312611bbcff8278bb150d74287e3d2f2f0e3af87e3ce9b28852957486b"
+    },
+    {
+      "path": "notes/methodology/Методика_идентификаторов.tex",
+      "bytes": 13911,
+      "sha256": "757f2c7c9f9e33f1595e047148437b17257ccfaaf94e8ad44d1754d10bec4394"
+    },
+    {
+      "path": "notes/portnov/all_sprints.md",
+      "bytes": 10764,
+      "sha256": "a2823fce67a321cdcd48bcf99c3910df60f52456630e090adc16abea9242e8f9"
+    },
+    {
+      "path": "notes/portnov/api_tc_integration.md",
+      "bytes": 2203,
+      "sha256": "bc3a7b25e4ddac253aca085dc41cd5f0a7a42198d38b065b2f54d27dcf8dc65d"
+    },
+    {
+      "path": "notes/portnov/doc05_integration.md",
+      "bytes": 891,
+      "sha256": "5fc2959e10fa5de9be4764f0f24ec5c028c578b58f7a2ef39a7d8d73889b289a"
+    },
+    {
+      "path": "notes/portnov/format_update.md",
+      "bytes": 2399,
+      "sha256": "d05b7abb47f168f6faccb44a422f0cf908f1862302cc09ee77657576ca2ee41c"
+    },
+    {
+      "path": "notes/portnov/inspection_preparation.md",
+      "bytes": 19911,
+      "sha256": "dbfa885cd448290f8a505e2644fc59490e3885dce2b89d82a22971c1c2800ea6"
+    },
+    {
+      "path": "notes/portnov/integration_review.md",
+      "bytes": 11078,
+      "sha256": "6ea9695bde319cb06fb84b1c03947f5efed7a655a99a18e7839177d0443b3744"
+    },
+    {
+      "path": "notes/portnov/link_validation.json",
+      "bytes": 95,
+      "sha256": "609b753e3fe1d317a74278acd1ced8e7f1b9fa364c14d976b3c30df2dc85191f"
+    },
+    {
+      "path": "notes/portnov/local_release.md",
+      "bytes": 6020,
+      "sha256": "13830aa9d8a60bdd421e736fcd4f6d41d645414e9f98d93b45ff00798ecfccc8"
+    },
+    {
+      "path": "notes/portnov/review-2026-12-03/math_inspection.md",
+      "bytes": 20623,
+      "sha256": "a39b601eddea698223cce9cc8564ead5be9be34f95f9645d765199825f7a9c68"
+    },
+    {
+      "path": "notes/portnov/review-2026-12-03/publication_review.md",
+      "bytes": 13513,
+      "sha256": "6350bdbf90e29474e9c1568cbde054d4880f4885a4d5a230590a9dbaef32592d"
+    },
+    {
+      "path": "notes/portnov/review-2026-12-03/reader_review.md",
+      "bytes": 15617,
+      "sha256": "70d2d9f6b69343b0c79948cfa9508a88905d8cf198f66fbe94d8db75b71edb68"
+    },
+    {
+      "path": "notes/portnov/review-2026-12-03/release_review.md",
+      "bytes": 2771,
+      "sha256": "5b72a7ca5e78273cf7e86edf07ebdd940e48ba4c7a3574b851065e9dd5bdd4a2"
+    },
+    {
+      "path": "notes/portnov/review-2026-12-03/source_context.md",
+      "bytes": 4113,
+      "sha256": "019ffa322ce3c1e708ecb47630d45976c1e834233b663f477e3226e12c0354c0"
+    },
+    {
+      "path": "notes/portnov/tz_priority.md",
+      "bytes": 4194,
+      "sha256": "90ab7a423edfb01fa3f203b1b770520cb07984f3adc3e63f21db1994ed8041a8"
+    },
+    {
+      "path": "notes/portnov/tz_validation.json",
+      "bytes": 1441,
+      "sha256": "768d9b9330267c7e493d0cbcfd87fc52e3cd1655a5103c35088a8bdca45e01ff"
+    },
+    {
+      "path": "notes/portnov/validation.json",
+      "bytes": 9250,
+      "sha256": "66f165a10d4fe4ce1de8c49ad77147b4fba8b16f939fccec3d3058cab6cbb12f"
+    },
+    {
+      "path": "notes/portnov/visual_review_core.md",
+      "bytes": 2568,
+      "sha256": "3e573803904762592b3f41402b47682a47a7ca3fd5d3aff8a5cfc51c537dd1b0"
+    },
+    {
+      "path": "notes/portnov/visual_review_shared.md",
+      "bytes": 3712,
+      "sha256": "d4aae77d4453526d1d487e256e46c64bc9bbd01af8b6896c88cdad1ac731eb40"
+    },
+    {
+      "path": "notes/project-plan/Заметки самолеты.md",
+      "bytes": 3354,
+      "sha256": "768a11d0d2019f360aa52e7620d340e824bdf1ef5cd4128223c6fd901ae39fc0"
+    },
+    {
+      "path": "notes/project-plan/Процессы_и_обязанности.md",
+      "bytes": 13014,
+      "sha256": "5550637fd819936180623b21099d9993db3e6f83eeb654156b6454e8aba47c43"
+    },
+    {
+      "path": "notes/project-plan/Реестр_документов.md",
+      "bytes": 7262,
+      "sha256": "b72a6dbbf793c5ab82ecb1c6f2eb610280e7eea5e41c04c73b10a7986f28f140"
+    },
+    {
+      "path": "notes/project-plan/Спринт1_до_24.10.md",
+      "bytes": 4685,
+      "sha256": "2105ee14facb5568de5c36da3089c971172e859dba1f067007f0bb75efa68600"
+    },
+    {
+      "path": "notes/project-plan/Спринт2_до_07.11.md",
+      "bytes": 7598,
+      "sha256": "814482755c70e590a8ac7df8aa5b79200689e2d2d5ab7a21f538f788265a111e"
+    },
+    {
+      "path": "notes/project-plan/Спринт3_до_21.11.md",
+      "bytes": 5720,
+      "sha256": "5ea7532982688f808f03ef26080b79fd7e21966e64cf66df6120a27d7f1ddacb"
+    },
+    {
+      "path": "notes/project-plan/Финализация_до_01.12.md",
+      "bytes": 3837,
+      "sha256": "8626913a6e5fc2158dddba94e5daa7ba7ac96d9e96c65cce0652a94843214234"
+    },
+    {
+      "path": "tools/build_portnov.py",
+      "bytes": 5778,
+      "sha256": "35fa503171c9d8bb5e16837a122ffabb54c4b4dfec3ff17ec40606c2f017ce73"
+    },
+    {
+      "path": "tools/build_trace.py",
+      "bytes": 24437,
+      "sha256": "bb1f3487da56aa00885ed591365bfa4a3039693d64d667281aeb3cade803d5bd"
+    },
+    {
+      "path": "tools/check_documents.py",
+      "bytes": 2613,
+      "sha256": "d7af263564b4c6306328f962f8d2588ad959eb78864e42728ea39d22159a94b0"
+    },
+    {
+      "path": "tools/check_integrated_documents.py",
+      "bytes": 3028,
+      "sha256": "d5be982663a7a5e18cb9dee6ab7af1baee7aa42caf47b5322d804f584cd60621"
+    },
+    {
+      "path": "tools/finalize_local_integration.py",
+      "bytes": 1354,
+      "sha256": "1574d23377e8deaacce1e4eb1b03bf04e7df255396ba78342588d789dc6f9c7b"
+    },
+    {
+      "path": "tools/trace_inventory.json",
+      "bytes": 70955,
+      "sha256": "386ed71eab824120277f7bf5201d05265ca5866b15fe40efb9d291b4fce82e57"
+    }
+  ]
+}

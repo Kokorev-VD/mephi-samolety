@@ -1,0 +1,32 @@
+[
+  {
+    "file": "02_Техническое_задание/Техническое_задание.pdf",
+    "sha256": "f3c5cd6312c23c6ec1fc9fffbfd70a5f39fd9917d1e7e4a2fb5e67f3edd7d326",
+    "byte_identical_to_git": true,
+    "identical_after_checkout_line_endings": true
+  },
+  {
+    "file": "02_Техническое_задание/Техническое_задание.tex",
+    "sha256": "5d51f66ed71f1784c1911a2000832a213bb78fb1f3636beacdf45f636606dd6f",
+    "byte_identical_to_git": false,
+    "identical_after_checkout_line_endings": true
+  },
+  {
+    "file": "docs/02_Техническое_задание/DOC-02_Техническое_задание.md",
+    "sha256": "e739ca569cc029c99a95ef5167211a62d0fed40c81ecdf67564c960fc7c3d2f8",
+    "byte_identical_to_git": false,
+    "identical_after_checkout_line_endings": true
+  },
+  {
+    "file": "docs/02_Техническое_задание/DOC-02_Техническое_задание.pdf",
+    "sha256": "7e4e753e48fcbe027b0260d55f20a9baf24d93607e9234aaa1c491bb503a2a85",
+    "byte_identical_to_git": true,
+    "identical_after_checkout_line_endings": true
+  },
+  {
+    "file": "docs/02_Техническое_задание/DOC-02_Техническое_задание.tex",
+    "sha256": "701701f9b3c8da5069972e19e2bb35979c371283451019dbff0ca64915e0b1fd",
+    "byte_identical_to_git": false,
+    "identical_after_checkout_line_endings": true
+  }
+]

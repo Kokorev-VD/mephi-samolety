@@ -1,0 +1,190 @@
+% Источники: 08_Протоколы_формальных_инспекций/DOC-13.3_Протокол_ФИ-СТ.md
+% Генератор: docs/build_pdf.py
+% Шаблон печатного представления. Содержимое подставляет docs/build_pdf.py.
+\documentclass[12pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage{cmap}
+  \usepackage[T2A]{fontenc}
+  % Tempora retains Times-like text and provides Cyrillic bold/italic shapes.
+  \usepackage{tempora,newtxmath}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}}
+    {\setmainfont{Libertinus Serif}}
+  \IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{Latin Modern Sans}}
+  \IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=MatchLowercase]}
+    {\setmonofont{Courier New}[Scale=MatchLowercase]}
+\fi
+\usepackage[russian]{babel}
+\usepackage{geometry}
+\geometry{left=25mm,right=15mm,top=20mm,bottom=20mm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
+\usepackage{graphicx,booktabs,longtable,array,tabularx,calc,etoolbox}
+\newcounter{none} % Pandoc 3.9 uses this counter for unnumbered longtables.
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{longtable}{\small\singlespacing}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{8pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Протокол ФИ-СТ},pdfauthor={Портнов Л. М.},pdfsubject={Криптотренажёр mephi-12}}
+\urlstyle{same}
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\listfiles
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  {\large НИЯУ МИФИ\par}
+  \vspace*{3.5cm}
+  {\LARGE\bfseries Протокол ФИ-СТ\par}
+  \vspace{0.5cm}
+  {\large DOC-13.3\par}
+  \vspace{0.6cm}
+  {\large Платформа для изучения и практики курса по криптографии\par}
+  {\large Криптотренажёр mephi-12\par}
+  \vspace{0.7cm}
+  {\large Версия 0.4\par}
+  {\large Редакция от 04.12.2026\par}
+  \vspace{1cm}
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}Xp{4cm}@{}}
+    \toprule
+    Роль & ФИО & Подпись / Дата \\
+    \midrule
+    Разработал & Портнов Л. М. & \\
+    \addlinespace[6pt]
+    Согласовано & & \\
+    \addlinespace[6pt]
+    Утверждено & & \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+  {\large Москва, 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\section*{Лист регистрации изменений}
+\addcontentsline{toc}{section}{Лист регистрации изменений}
+\begingroup\small\singlespacing
+\noindent
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}p{2cm}p{2.5cm}Xp{1.8cm}@{}}
+\toprule
+Версия & Дата & Автор & Содержание изменения & Утвердил \\
+\midrule
+0.4 & 04.12.2026 & Портнов Л. М. & Зафиксированы результаты документарной сверки системных требований, замечание к разбору и плановый состав инспекции. Решение участников ожидается. & \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\clearpage
+\begingroup\small\singlespacing
+\tableofcontents
+\endgroup
+\clearpage
+
+\hypertarget{doc-133-протокол-фи-ст}{}
+
+Редакция 0.4 от 04.12.2026. Подготовил Портнов Л. М. Статус --- документарная сверка; решение участников инспекции ожидается.
+
+\section{Предмет проверки}\label{ux43fux440ux435ux434ux43cux435ux442-ux43fux440ux43eux432ux435ux440ux43aux438}
+
+\hypertarget{предмет-проверки}{}
+
+Рассмотрен DOC-05 «Системные требования», версия 1.3 от 04.12.2026. В нём определены действия пользователей, условия допуска ответа, сроки, состояния задач и получение результата. При сверке прослежены своевременная отправка решения, фиксация вердикта, потеря соединения и повторное чтение сессии. Проверялось согласование формулировок документа; испытания программы не проводились.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6800}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Проверенная редакция
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Рассмотренные разделы
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{\href{../04\_Системные\_требования/DOC-05\_Системные\_требования.pdf\#doc-05-системные-требования}{DOC-05, версия 1.3}} & Основные сценарии, состав документа и распределение ответственности \\
+{\href{../04\_Системные\_требования/DOC-05\_Системные\_требования.pdf\#doc-05-требования-к-сессиям-задач}{«Сессии задач»}}, раздел DOC-05 & SR-SES-005--008, SR-SES-011--014: результат, попытка, сроки и восстановление \\
+{\href{../04\_Системные\_требования/DOC-05\_Системные\_требования.pdf\#doc-05-общесистемная-интеграция}{«Интеграция»}}, раздел DOC-05 & SR-SYS-005--007, SR-SYS-009: согласованность записи, единое время и различение отказов \\
+{\href{../04\_Системные\_требования/DOC-05\_Системные\_требования.pdf\#doc-05-платформенные-и-предметные-требования}{«Платформенные и предметные требования»}}, раздел DOC-05 & SR-ELG-002 и SR-ELG-008: разрядность учебного параметра и ограничения генерации \\
+\end{longtable}
+}
+
+Основание требований --- {\href{../02\_Техническое\_задание/DOC-02\_Техническое\_задание.pdf\#doc-02-техническое-задание}{ТЗ, версия 1.1}}. Состав исходников и их контрольные суммы записаны в {\href{../../notes/portnov/manifest.json}{манифесте локальной редакции}}. Выводы ниже относятся к перечисленным разделам; полнота проверки остальных требований этим протоколом не заявляется.
+
+\section{Результаты сверки}\label{ux440ux435ux437ux443ux43bux44cux442ux430ux442ux44b-ux441ux432ux435ux440ux43aux438}
+
+\hypertarget{результаты-сверки}{}
+
+\textbf{Общий срок и время обработки.} Сопоставлены SR-SES-006, SR-SES-011, SR-SES-012 из раздела «Сессии задач» и SR-SYS-006 из раздела «Интеграция». Если работа закрывается в 10:30:00, а полный допустимый ответ получен в 10:29:55, его вердикт разрешено сохранить строго до 10:30:55. Новый ответ в 10:30:00 уже не принимается. Фоновая проверка не отменяет своевременный ответ и не продлевает срок. В этих формулировках противоречия не выявлено; исполнение правила программой не проверялось.
+
+\textbf{Согласованная запись и восстановление результата.} SR-SES-005, SR-SES-007, SR-SES-008 и SR-SES-014 сопоставлены с SR-SYS-005 и SR-SYS-007. Если вердикт сохранён, но соединение оборвалось, повторное чтение собственной сессии возвращает тот же результат и согласованное состояние. Новая предметная попытка не возникает. Если запись не состоялась, технический отказ не подменяется отрицательным предметным вердиктом. Рассмотренные требования задают одинаковое поведение на этой границе.
+
+\textbf{Отрицательное решение и просрочка.} SR-SES-006 и SR-SES-014 сопоставлены с SR-SYS-009. Для неверного решения предусмотрены состояние FAILED и сохранённый отрицательный результат; для просрочки без проверки --- FAILED и отсутствие предметного результата. Совпадение состояния не означает совпадения причины завершения. Противоречия в рассмотренных формулировках не выявлено.
+
+Проверены перечисленные связи и граничные случаи. Эта запись не означает независимую проверку каждого требования DOC-05. Собственные SR-ELG-003--008 передаются другому рецензенту; их самооценка не засчитывается как независимая инспекция.
+
+\section{Замечания к разбору}\label{ux437ux430ux43cux435ux447ux430ux43dux438ux44f-ux43a-ux440ux430ux437ux431ux43eux440ux443}
+
+\hypertarget{замечания-к-разбору}{}
+
+\subsection{Проверяемость предела разрядности}\label{1-ux43fux440ux43eux432ux435ux440ux44fux435ux43cux43eux441ux442ux44c-ux43fux440ux435ux434ux435ux43bux430-ux440ux430ux437ux440ux44fux434ux43dux43eux441ux442ux438}
+
+\hypertarget{1-проверяемость-предела-разрядности}{}
+
+Место: «Платформенные и предметные требования», SR-ELG-002 и SR-ELG-008. Для учебного параметра требуется положительная разрядность; для генерации предусмотрена техническая диагностика при исчерпании доступного ресурса. Эксплуатационная верхняя граница в рассматриваемых требованиях не установлена. Поэтому для двух разных больших положительных значений нельзя по одному DOC-05 определить, какое должно быть принято, а какое отклонено до дорогостоящего вычисления.
+
+Предложение автору предметного раздела --- представить допустимый диапазон либо правило его настройки и наблюдаемое поведение при превышении. Для проверки границы нужны случаи ниже минимума, на минимуме, на максимуме и выше максимума. Это открытый вопрос к собственному разделу Портнова, требующий независимого рассмотрения; принятый дефект и его номер DEF пока не назначены. ТЗ не изменяется.
+
+\section{Состав инспекции и решение}\label{ux441ux43eux441ux442ux430ux432-ux438ux43dux441ux43fux435ux43aux446ux438ux438-ux438-ux440ux435ux448ux435ux43dux438ux435}
+
+\hypertarget{состав-инспекции-и-решение}{}
+
+По графику DOC-04 заседание ФИ-СТ планировалось на 06.11.2026, выпуск DOC-13.3 --- на 07.11.2026. Рассмотренная редакция DOC-05 датирована 04.12.2026. В графике редактором указан Анохин Г. А. совместно с авторами разделов, ведущим --- Минасов М. Р., секретарём --- Портнов Л. М., рецензентами --- Георгиев Д. Д., Самбьюи А. Ж. и Кокорев В. Д. {\href{../../06\_Процедура\_формальной\_инспекции/Процедура\_формальной\_инспекции.tex}{Процедура и график инспекций, DOC-04}}.
+
+На 04.12.2026 документарная сверка зафиксировала один содержательный вопрос к разбору. Замечание к собственному разделу Портнова требует независимого рассмотрения. Фактическая дата заседания, явка, листы рецензентов и подписи не подтверждены. Решение по замечанию и итог приёмки остаются за участниками инспекции. Секретарь внесёт решения, сроки исправления и номера принятых замечаний из общего реестра DEF. Число принятых дефектов и затраты времени определяются по фактической записи заседания.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6800}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Запись по итогам заседания
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Сведения на 04.12.2026
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Дата, время, место и фактический состав & Ожидают подтверждения ведущим \\
+Решение по замечанию 1, номер DEF, ответственный и срок & Ожидают разбора участниками \\
+Решение по DOC-05 и повторная инспекция при необходимости & В материалах сверки отсутствует \\
+Листы рецензентов, подписи и даты & В материалах сверки отсутствуют \\
+\end{longtable}
+}
+
+
+\end{document}

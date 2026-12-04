@@ -1,0 +1,279 @@
+[
+  {
+    "id": "DOC-03",
+    "pdf": "docs/03_ПУКПО_План_управления_конфигурацией/DOC-03_ПУКПО.pdf",
+    "pages": 11,
+    "issues": [],
+    "sha256": "f8353a127b1795f4485a170c98ac9266d170a6c03690809e8acd73bec2b2ccb8",
+    "sheets": [
+      "DOC-03-sheet-00.jpg",
+      "DOC-03-sheet-01.jpg"
+    ]
+  },
+  {
+    "id": "DOC-02",
+    "pdf": "docs/02_Техническое_задание/DOC-02_Техническое_задание.pdf",
+    "pages": 21,
+    "issues": [],
+    "sha256": "7e4e753e48fcbe027b0260d55f20a9baf24d93607e9234aaa1c491bb503a2a85",
+    "sheets": [
+      "DOC-02-sheet-00.jpg",
+      "DOC-02-sheet-01.jpg",
+      "DOC-02-sheet-02.jpg"
+    ]
+  },
+  {
+    "id": "DOC-05",
+    "pdf": "docs/04_Системные_требования/DOC-05_Системные_требования.pdf",
+    "pages": 38,
+    "issues": [],
+    "sha256": "812dbe7d3c9a4537ae3ded257849bc14f703e2905b03ca2f37301197065dbe10",
+    "sheets": [
+      "DOC-05-sheet-00.jpg",
+      "DOC-05-sheet-01.jpg",
+      "DOC-05-sheet-02.jpg",
+      "DOC-05-sheet-03.jpg",
+      "DOC-05-sheet-04.jpg"
+    ]
+  },
+  {
+    "id": "DOC-06",
+    "pdf": "docs/07_Программные_требования/DOC-06_Программные_требования.pdf",
+    "pages": 41,
+    "issues": [],
+    "sha256": "00c98315af0c9ec8c4374de2c694b77f967a0d6f17c4f572b762d5303bf58548",
+    "sheets": [
+      "DOC-06-sheet-00.jpg",
+      "DOC-06-sheet-01.jpg",
+      "DOC-06-sheet-02.jpg",
+      "DOC-06-sheet-03.jpg",
+      "DOC-06-sheet-04.jpg"
+    ]
+  },
+  {
+    "id": "DOC-06.2",
+    "pdf": "docs/07_Программные_требования/DOC-06.2_Сессии_задач_и_планировщик.pdf",
+    "pages": 23,
+    "issues": [],
+    "sha256": "7184339aa1bc615b95f1db067145873b52c171fdea10941cdfadf32558c1e8fa",
+    "sheets": [
+      "DOC-06-2-sheet-00.jpg",
+      "DOC-06-2-sheet-01.jpg",
+      "DOC-06-2-sheet-02.jpg"
+    ]
+  },
+  {
+    "id": "DOC-07",
+    "pdf": "docs/09_Архитектура_и_API/DOC-07_Архитектура.pdf",
+    "pages": 12,
+    "issues": [],
+    "sha256": "7998a775702607e56b60b49c870e5992d7bdddd21a31d06ebdceffd98b7339b2",
+    "sheets": [
+      "DOC-07-sheet-00.jpg",
+      "DOC-07-sheet-01.jpg"
+    ]
+  },
+  {
+    "id": "DOC-08",
+    "pdf": "docs/09_Архитектура_и_API/DOC-08_Справочник_API.pdf",
+    "pages": 30,
+    "issues": [],
+    "sha256": "e8d25c59ea33a682e57f5ab7d7aac519c929a2f3d3562f02961539eb941720c1",
+    "sheets": [
+      "DOC-08-sheet-00.jpg",
+      "DOC-08-sheet-01.jpg",
+      "DOC-08-sheet-02.jpg",
+      "DOC-08-sheet-03.jpg"
+    ]
+  },
+  {
+    "id": "DOC-10",
+    "pdf": "docs/10_Верификация_и_тестирование/DOC-10_План_верификации.pdf",
+    "pages": 42,
+    "issues": [],
+    "sha256": "271294e9d70e19869c7bbcadf9ed606b63caae4328f57deb53211981cd09a258",
+    "sheets": [
+      "DOC-10-sheet-00.jpg",
+      "DOC-10-sheet-01.jpg",
+      "DOC-10-sheet-02.jpg",
+      "DOC-10-sheet-03.jpg",
+      "DOC-10-sheet-04.jpg"
+    ]
+  },
+  {
+    "id": "DOC-13.5",
+    "pdf": "docs/08_Протоколы_формальных_инспекций/DOC-13.5_Протокол_ФИ-АРХ-API.pdf",
+    "pages": 7,
+    "issues": [],
+    "sha256": "d662c0f780af1e21df73a53a1daade4a1a91a1027734a06cc423698c5d869e28",
+    "sheets": [
+      "DOC-13-5-sheet-00.jpg"
+    ]
+  },
+  {
+    "id": "DOC-13.4",
+    "pdf": "docs/08_Протоколы_формальных_инспекций/DOC-13.4_Подготовка_ФИ-SWR.pdf",
+    "pages": 6,
+    "issues": [],
+    "sha256": "87a14b593cdab1b72fa37619aac94d4d03a8f50cc68aa0fd26548d8710939bbd",
+    "sheets": [
+      "DOC-13-4-sheet-00.jpg"
+    ]
+  },
+  {
+    "id": "DOC-13.6",
+    "pdf": "docs/08_Протоколы_формальных_инспекций/DOC-13.6_Подготовка_ФИ-TRACE-VER.pdf",
+    "pages": 5,
+    "issues": [],
+    "sha256": "b677133bddeb9cd9cad10dfdaaf51c9e2b6e8eae367ee6969af1489a43932fd0",
+    "sheets": [
+      "DOC-13-6-sheet-00.jpg"
+    ]
+  },
+  {
+    "id": "DOC-06.5",
+    "pdf": "docs/07_Программные_требования/DOC-06.5_Эль-Гамаль_и_матбиблиотека.pdf",
+    "pages": 9,
+    "issues": [],
+    "sha256": "98ed3444fa4151f73eed2675c4c1c324a387e15307bae0ed1382a3be2e1ab76f",
+    "sheets": [
+      "DOC-06-5-sheet-00.jpg"
+    ]
+  },
+  {
+    "id": "DOC-09",
+    "pdf": "docs/05_Трассировка/DOC-09_Матрица.pdf",
+    "pages": 11,
+    "issues": [],
+    "sha256": "49a024644ce8679be7aff7564ffc0a4d089ed93a06312059b3ba2ee1d85f6c72",
+    "sheets": [
+      "DOC-09-sheet-00.jpg",
+      "DOC-09-sheet-01.jpg"
+    ]
+  },
+  {
+    "id": "DOC-14",
+    "pdf": "docs/12_Прочее/DOC-14_Покрытие.pdf",
+    "pages": 7,
+    "issues": [],
+    "sha256": "8b10b7e9881a52615cd3fb23278b1a4c7427b63277c5d221c9894212cccb58c1",
+    "sheets": [
+      "DOC-14-sheet-00.jpg"
+    ]
+  },
+  {
+    "id": "DOC-13.3",
+    "pdf": "docs/08_Протоколы_формальных_инспекций/DOC-13.3_Протокол_ФИ-СТ.pdf",
+    "pages": 6,
+    "issues": [],
+    "sha256": "340c4bf2b3d76e84be728bd8d887314142aa01bb2cffa48a13d192f25d89db0b",
+    "sheets": [
+      "DOC-13-3-sheet-00.jpg"
+    ]
+  },
+  {
+    "id": "DOC-03",
+    "pdf": "03_ПУКПО_План_управления_конфигурацией/ПУКПО.pdf",
+    "pages": 11,
+    "issues": [],
+    "sha256": "2f61ba2ef853dc23c9389b44573301e3ebcef9b478d4a01648d09ac2a179c157"
+  },
+  {
+    "id": "DOC-02",
+    "pdf": "02_Техническое_задание/Техническое_задание.pdf",
+    "pages": 21,
+    "issues": [],
+    "sha256": "f3c5cd6312c23c6ec1fc9fffbfd70a5f39fd9917d1e7e4a2fb5e67f3edd7d326"
+  },
+  {
+    "id": "DOC-05",
+    "pdf": "04_Системные_требования/DOC-05_Системные_требования.pdf",
+    "pages": 38,
+    "issues": [],
+    "sha256": "3bd66389e7393524fdde3c1e4e6a5d8fa0e01ce0628821c733f61a2abdded504"
+  },
+  {
+    "id": "DOC-06",
+    "pdf": "07_Программные_требования/DOC-06_Программные_требования.pdf",
+    "pages": 41,
+    "issues": [],
+    "sha256": "30ee96eeef3415a4cbfd406f38ea991b3ca09c7dd3c83e59f5bf8179f64cd3ff"
+  },
+  {
+    "id": "DOC-06.2",
+    "pdf": "07_Программные_требования/DOC-06.2_Сессии_задач_и_планировщик.pdf",
+    "pages": 23,
+    "issues": [],
+    "sha256": "36e6f99b14e2a24df0b81580738cf216dc7a0c8a6e5a6edc6256e570196ea3a6"
+  },
+  {
+    "id": "DOC-07",
+    "pdf": "09_Архитектура_и_API/DOC-07_Архитектура.pdf",
+    "pages": 12,
+    "issues": [],
+    "sha256": "b05015e9e1789bfde6bbe12589517c2382c8432c3caff55e12c003c19302bacb"
+  },
+  {
+    "id": "DOC-08",
+    "pdf": "09_Архитектура_и_API/DOC-08_Справочник_API.pdf",
+    "pages": 30,
+    "issues": [],
+    "sha256": "341993146c03fe8dc63b54ff681720c6b5d42b63afa6a659d9938fc172595ba5"
+  },
+  {
+    "id": "DOC-10",
+    "pdf": "10_Верификация_и_тестирование/DOC-10_План_верификации.pdf",
+    "pages": 42,
+    "issues": [],
+    "sha256": "e068b4321cc69daa6f003e54e0911d09b05f08b4ecd3d2a8d1c97efbd9de5d11"
+  },
+  {
+    "id": "DOC-13.5",
+    "pdf": "08_Протоколы_формальных_инспекций/DOC-13.5_Протокол_ФИ-АРХ-API.pdf",
+    "pages": 7,
+    "issues": [],
+    "sha256": "e846aba8177f3b5c8ee1d3b28636efa9ccb4ce9a5b242e30bd5d09928bc987d2"
+  },
+  {
+    "id": "DOC-13.4",
+    "pdf": "08_Протоколы_формальных_инспекций/DOC-13.4_Подготовка_ФИ-SWR.pdf",
+    "pages": 6,
+    "issues": [],
+    "sha256": "9caabcabac736d1b984cbc095c1f7e75db7e6bbb9952e4666e0847aeb165fc22"
+  },
+  {
+    "id": "DOC-13.6",
+    "pdf": "08_Протоколы_формальных_инспекций/DOC-13.6_Подготовка_ФИ-TRACE-VER.pdf",
+    "pages": 5,
+    "issues": [],
+    "sha256": "cde032caf10572343223b077353da13e7bca27ce0b331b3d9212ef4bc2c97a78"
+  },
+  {
+    "id": "DOC-06.5",
+    "pdf": "07_Программные_требования/DOC-06.5_Эль-Гамаль_и_матбиблиотека.pdf",
+    "pages": 9,
+    "issues": [],
+    "sha256": "686f30301fd5b5e998277b579f1f0c22ee097947a0e1bbd1759053b90cc23acb"
+  },
+  {
+    "id": "DOC-09",
+    "pdf": "05_Трассировка/DOC-09_Матрица.pdf",
+    "pages": 11,
+    "issues": [],
+    "sha256": "a23e4beff1bb5d15bf78a6210df6456f8b350c8c53b7514530cc91367ea24a32"
+  },
+  {
+    "id": "DOC-14",
+    "pdf": "12_Прочее/DOC-14_Покрытие.pdf",
+    "pages": 7,
+    "issues": [],
+    "sha256": "3107d6fe388f9abacc78c3897b2f45a820f62f69e804237851118481cfb1f6db"
+  },
+  {
+    "id": "DOC-13.3",
+    "pdf": "08_Протоколы_формальных_инспекций/DOC-13.3_Протокол_ФИ-СТ.pdf",
+    "pages": 6,
+    "issues": [],
+    "sha256": "af810692b02eab1cbdf82fab3668795a516c805020ef08c78fd6e6f6b0e8381e"
+  }
+]

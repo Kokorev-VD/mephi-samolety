@@ -29,11 +29,12 @@ DOCUMENTS = [
         "sources": ["02_Техническое_задание/DOC-02_Техническое_задание.md"],
     },
     {
-        "id": "DOC-05", "version": "1.2", "date": "25.11.2026",
+        "id": "DOC-05", "version": "1.3", "date": "04.12.2026",
+        "previous_changes": [{"version": "1.2", "date": "25.11.2026", "author": "Самбьюи А.Ж.", "change": "Уточнены условия проверки SR-CFG-001–008 и SR-SYS-011–015; сохранены ID, роли, сроки и численные показатели."}],
         "title": "Системные требования к учебной платформе",
         "author": "Анохин Г.А.",
-        "change_author": "Самбьюи А.Ж.",
-        "change": "Уточнены условия проверки SR-CFG-001–008 и SR-SYS-011–015; сохранены ID, роли, сроки и численные показатели.",
+        "change_author": "Портнов Л. М.",
+        "change": "В предметный раздел включены SR-ELG-003–008: Эль-Гамаль, сохранённый результат и математическая библиотека; указаны связи с SWR и TC.",
         "sources": ["04_Системные_требования/DOC-05_Системные_требования.md",
                     "04_Системные_требования/Сессии_задач.md",
                     "04_Системные_требования/Интеграция.md",
@@ -77,18 +78,20 @@ DOCUMENTS = [
         "sources": ["09_Архитектура_и_API/DOC-07_Архитектура.md"],
     },
     {
-        "id": "DOC-08", "version": "1.3", "date": "04.12.2026",
+        "id": "DOC-08", "version": "1.4", "date": "04.12.2026",
         "title": "Справочник API учебной платформы", "author": "Анохин Г.А.",
-        "change_author": "Георгиев Д.Д.",
-        "change": "Зафиксирована предметная сверка ранцевых операций с DOC-06.3 v1.0; содержание разделов сохранено.",
+        "change_author": "Портнов Л. М.",
+        "change": "В раздел Эль-Гамаля включены схемы данных, примеры запросов, правила чтения результата и диагностики ошибок. Согласование предметных границ ожидается.",
+        "previous_changes": [{'version': '1.2', 'date': '25.11.2026', 'author': 'Самбьюи А.Ж.', 'change': 'Актуализирован статус авторского исправления TC-CFG-008 в DOC-10; контракты операций сохранены.'}, {'version': '1.3', 'date': '04.12.2026', 'author': 'Георгиев Д.Д.', 'change': 'Зафиксирована предметная сверка ранцевых операций с DOC-06.3 v1.0; содержание разделов сохранено.'}],
         "sources": ["09_Архитектура_и_API/DOC-08_Справочник_API.md",
                     "09_Архитектура_и_API/DOC-08_API_сессий.md"],
     },
     {
-        "id": "DOC-10", "version": "1.1", "date": "25.11.2026",
+        "id": "DOC-10", "version": "1.2", "date": "04.12.2026",
         "title": "План верификации программного обеспечения", "author": "Анохин Г.А.",
-        "change_author": "Самбьюи А.Ж.",
-        "change": "Уточнены собственные кейсы CFG и инфраструктуры: роли, чтение на границах срока, публикация, повторы и восстановление. Исполнение не проводилось.",
+        "change_author": "Портнов Л. М.",
+        "change": "Включены TC-ELG-003–018, расчётные примеры и проверки математической библиотеки. Существующие кейсы сохранены; исполнение не проводилось.",
+        "previous_changes": [{'version': '1.1', 'date': '25.11.2026', 'author': 'Самбьюи А.Ж.', 'change': 'Уточнены собственные кейсы CFG и инфраструктуры: роли, чтение на границах срока, публикация, повторы и восстановление. Исполнение не проводилось.'}],
         "sources": ["10_Верификация_и_тестирование/DOC-10_План_верификации.md",
                     "10_Верификация_и_тестирование/DOC-10_Верификация_сессий.md"],
     },
@@ -347,6 +350,9 @@ def main():
         jobs.extend((document, root_owners) for document in root_documents)
     report = []
     for index, (document, group_owners) in enumerate(jobs):
+        # User instruction: DOC-02 is an immutable upstream source.
+        if document["id"] in globals().get("PROTECTED_DOCUMENT_IDS", {item["id"] for item in DOCUMENTS}):
+            continue
         if args.only and document["id"] not in args.only:
             continue
         # A shared chapter is internal when it belongs to the current assembled document.
@@ -403,6 +409,16 @@ def main():
                   "CHANGE_AUTHOR": document.get("change_author", document["author"]),
                   "CHANGE": document.get("change", "Уточнены правила и контракты; расширено описание сценариев; подготовлена печатная редакция.")}
         tex = template
+        if "toc_depth" in document:
+            tex = tex.replace(r"\setcounter{tocdepth}{2}", r"\setcounter{tocdepth}{" + str(document["toc_depth"]) + "}")
+        if document.get("empty_change_log"):
+            tex = tex.replace("@@VERSION@@ & @@DATE@@ & @@CHANGE_AUTHOR@@ & @@CHANGE@@", " & & & ")
+        history_rows = []
+        for entry in document.get("previous_changes", []):
+            history_rows.append(" & ".join(escape(entry[key]) for key in ("version", "date", "author", "change")) + r" & \\")
+        if history_rows:
+            marker = "@@VERSION@@ & @@DATE@@ & @@CHANGE_AUTHOR@@ & @@CHANGE@@"
+            tex = tex.replace(marker, "\n".join(history_rows) + "\n" + marker)
         for key, value in values.items():
             tex = tex.replace("@@" + key + "@@", escape(value))
         tex = tex.replace("@@BODY@@", body)

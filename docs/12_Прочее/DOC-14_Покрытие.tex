@@ -1,0 +1,248 @@
+% Источники: 12_Прочее/DOC-14_Покрытие.md
+% Генератор: docs/build_pdf.py
+% Шаблон печатного представления. Содержимое подставляет docs/build_pdf.py.
+\documentclass[12pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage{cmap}
+  \usepackage[T2A]{fontenc}
+  % Tempora retains Times-like text and provides Cyrillic bold/italic shapes.
+  \usepackage{tempora,newtxmath}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}}
+    {\setmainfont{Libertinus Serif}}
+  \IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{Latin Modern Sans}}
+  \IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=MatchLowercase]}
+    {\setmonofont{Courier New}[Scale=MatchLowercase]}
+\fi
+\usepackage[russian]{babel}
+\usepackage{geometry}
+\geometry{left=25mm,right=15mm,top=20mm,bottom=20mm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
+\usepackage{graphicx,booktabs,longtable,array,tabularx,calc,etoolbox}
+\newcounter{none} % Pandoc 3.9 uses this counter for unnumbered longtables.
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{longtable}{\small\singlespacing}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{8pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Анализ покрытия требований},pdfauthor={Портнов Л. М.},pdfsubject={Криптотренажёр mephi-12}}
+\urlstyle{same}
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\listfiles
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  {\large НИЯУ МИФИ\par}
+  \vspace*{3.5cm}
+  {\LARGE\bfseries Анализ покрытия требований\par}
+  \vspace{0.5cm}
+  {\large DOC-14\par}
+  \vspace{0.6cm}
+  {\large Платформа для изучения и практики курса по криптографии\par}
+  {\large Криптотренажёр mephi-12\par}
+  \vspace{0.7cm}
+  {\large Версия 1.1-кандидат\par}
+  {\large Редакция от 04.12.2026\par}
+  \vspace{1cm}
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}Xp{4cm}@{}}
+    \toprule
+    Роль & ФИО & Подпись / Дата \\
+    \midrule
+    Разработал & Портнов Л. М. & \\
+    \addlinespace[6pt]
+    Согласовано & & \\
+    \addlinespace[6pt]
+    Утверждено & & \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+  {\large Москва, 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\section*{Лист регистрации изменений}
+\addcontentsline{toc}{section}{Лист регистрации изменений}
+\begingroup\small\singlespacing
+\noindent
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}p{2cm}p{2.5cm}Xp{1.8cm}@{}}
+\toprule
+Версия & Дата & Автор & Содержание изменения & Утвердил \\
+\midrule
+1.1-кандидат & 04.12.2026 & Портнов Л. М. & Подготовлен анализ покрытия требований: учтены связи, выявлены пробелы и указаны ограничения полноты проверки. Исполнение тестов не проводилось. & \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\clearpage
+\begingroup\small\singlespacing
+\tableofcontents
+\endgroup
+\clearpage
+
+\hypertarget{doc-14-отчёт-о-покрытии-требований}{}
+
+Разработал: Портнов Л. М. Редакция 1.1-кандидат от 04.12.2026. Документарный анализ, исполнение тестов не проводилось.
+
+\section{Проверенное множество и правила подсчёта}\label{ux43fux440ux43eux432ux435ux440ux435ux43dux43dux43eux435-ux43cux43dux43eux436ux435ux441ux442ux432ux43e-ux438-ux43fux440ux430ux432ux438ux43bux430-ux43fux43eux434ux441ux447ux451ux442ux430}
+
+\hypertarget{проверенное-множество-и-правила-подсчёта}{}
+
+Инвентаризированы 66 SR, 90 SWR и 59 TC. Матрица содержит 267 строк; строки и уникальные требования --- разные единицы учёта. Сводные упоминания не увеличивают знаменатели.
+
+Канонический источник --- файл с заголовком определения ID; сводная ссылка в другом файле не заменяет его. Все ID ниже явно перечислены, без подразумеваемых пропусков. Контрольные SHA-256 исходных файлов и номера строк находятся в \texttt{tools/\allowbreak{}trace\_\allowbreak{}inventory.\allowbreak{}json}.
+
+\subsection{SR}\label{sr}
+
+\hypertarget{sr}{}
+
+SR-AUTH-001, SR-AUTH-002, SR-AUTH-003, SR-AUTH-004, SR-AUTH-005, SR-AUTH-006, SR-AUTH-007, SR-AUTH-008, SR-AUTH-009, SR-BDR-001, SR-CFG-001, SR-CFG-002, SR-CFG-003, SR-CFG-004, SR-CFG-005, SR-CFG-006, SR-CFG-007, SR-CFG-008, SR-ELG-001, SR-ELG-002, SR-ELG-003, SR-ELG-004, SR-ELG-005, SR-ELG-006, SR-ELG-007, SR-ELG-008, SR-KNAP-001, SR-KNAP-002, SR-KNAP-003, SR-KNAP-004, SR-KNAP-005, SR-KNAP-006, SR-KNAP-007, SR-KNAP-008, SR-KNAP-009, SR-KNAP-010, SR-SES-001, SR-SES-002, SR-SES-003, SR-SES-004, SR-SES-005, SR-SES-006, SR-SES-007, SR-SES-008, SR-SES-009, SR-SES-010, SR-SES-011, SR-SES-012, SR-SES-013, SR-SES-014, SR-SYS-001, SR-SYS-002, SR-SYS-003, SR-SYS-004, SR-SYS-005, SR-SYS-006, SR-SYS-007, SR-SYS-008, SR-SYS-009, SR-SYS-010, SR-SYS-011, SR-SYS-012, SR-SYS-013, SR-SYS-014, SR-SYS-015, SR-SYS-016.
+
+\subsection{SWR}\label{swr}
+
+\hypertarget{swr}{}
+
+SWR-AUTH-001, SWR-AUTH-002, SWR-AUTH-003, SWR-AUTH-004, SWR-AUTH-005, SWR-AUTH-006, SWR-AUTH-007, SWR-AUTH-008, SWR-AUTH-009, SWR-BDR-001, SWR-CFG-001, SWR-CFG-002, SWR-CFG-003, SWR-CFG-004, SWR-CFG-005, SWR-CFG-006, SWR-CFG-007, SWR-CFG-008, SWR-ELG-001, SWR-ELG-002, SWR-ELG-003, SWR-ELG-004, SWR-ELG-005, SWR-ELG-006, SWR-ELG-007, SWR-ELG-008, SWR-ELG-009, SWR-ELG-010, SWR-ELG-011, SWR-ELG-012, SWR-ELG-013, SWR-ELG-014, SWR-ELG-015, SWR-ELG-016, SWR-ELG-017, SWR-ELG-018, SWR-KNAP-001, SWR-KNAP-002, SWR-KNAP-003, SWR-KNAP-004, SWR-KNAP-005, SWR-KNAP-006, SWR-KNAP-007, SWR-KNAP-008, SWR-KNAP-009, SWR-KNAP-010, SWR-KNAP-011, SWR-KNAP-012, SWR-KNAP-013, SWR-KNAP-014, SWR-KNAP-015, SWR-KNAP-016, SWR-SES-001, SWR-SES-002, SWR-SES-003, SWR-SES-004, SWR-SES-005, SWR-SES-006, SWR-SES-007, SWR-SES-008, SWR-SES-009, SWR-SES-010, SWR-SES-011, SWR-SES-012, SWR-SES-013, SWR-SES-014, SWR-SES-015, SWR-SES-016, SWR-SES-017, SWR-SES-018, SWR-SES-019, SWR-SES-020, SWR-SES-021, SWR-SES-022, SWR-SES-023, SWR-SYS-001, SWR-SYS-002, SWR-SYS-003, SWR-SYS-004, SWR-SYS-005, SWR-SYS-006, SWR-SYS-007, SWR-SYS-008, SWR-SYS-009, SWR-SYS-010, SWR-SYS-011, SWR-SYS-012, SWR-SYS-013, SWR-SYS-014, SWR-SYS-015.
+
+\subsection{TC}\label{tc}
+
+\hypertarget{tc}{}
+
+TC-AUTH-001, TC-AUTH-002, TC-AUTH-003, TC-AUTH-004, TC-AUTH-005, TC-BDR-001, TC-CFG-001, TC-CFG-002, TC-CFG-003, TC-CFG-004, TC-CFG-005, TC-CFG-006, TC-CFG-007, TC-CFG-008, TC-ELG-001, TC-ELG-002, TC-ELG-003, TC-ELG-004, TC-ELG-005, TC-ELG-006, TC-ELG-007, TC-ELG-008, TC-ELG-009, TC-ELG-010, TC-ELG-011, TC-ELG-012, TC-ELG-013, TC-ELG-014, TC-ELG-015, TC-ELG-016, TC-ELG-017, TC-ELG-018, TC-KNAP-001, TC-KNAP-002, TC-KNAP-003, TC-KNAP-004, TC-SES-001, TC-SES-002, TC-SES-003, TC-SES-004, TC-SES-005, TC-SES-006, TC-SES-007, TC-SES-008, TC-SES-009, TC-SES-010, TC-SES-011, TC-SES-012, TC-SES-013, TC-SES-014, TC-SES-015, TC-SES-016, TC-SES-017, TC-SYS-001, TC-SYS-002, TC-SYS-003, TC-SYS-004, TC-SYS-005, TC-SYS-006.
+
+\section{Структурный RCOV}\label{ux441ux442ux440ux443ux43aux442ux443ux440ux43dux44bux439-rcov}
+
+\hypertarget{структурный-rcov}{}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Домен
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SWR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+TC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SR с цепочкой
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SWR с цепочкой
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AUTH & 9 & 9 & 5 & 9 & 9 \\
+BDR & 1 & 1 & 1 & 1 & 1 \\
+CFG & 8 & 8 & 8 & 8 & 8 \\
+ELG & 8 & 18 & 18 & 8 & 18 \\
+KNAP & 10 & 16 & 4 & 10 & 16 \\
+SES & 14 & 23 & 17 & 14 & 23 \\
+SYS & 16 & 15 & 6 & 16 & 15 \\
+\end{longtable}
+}
+
+RCOV-SR-struct = число SR с хотя бы одной полной цепочкой / все SR = \textbf{66/66 = 100,0\%}.
+
+RCOV-SWR-struct = число SWR с хотя бы одной полной цепочкой / все SWR = \textbf{90/90 = 100,0\%}.
+
+Полнота структурных пар SR→SWR = пары с назначенным TC / все объявленные пары = \textbf{156/159 = 98,1\%}. Показатель обнаруживает незамкнутые основания у SWR, уже имеющих TC по другому основанию.
+
+Эти показатели включают документированные черновые и непроверенные связи; это лишь наличие структурных путей. Даже полный путь у каждого SR не доказывает покрытие всех его SWR и всех обязанностей внутри SWR. Дополнительная цепочка также не отменяет gap другой обязанности.
+
+\section{Содержательный RCOV и исполнение}\label{ux441ux43eux434ux435ux440ux436ux430ux442ux435ux43bux44cux43dux44bux439-rcov-ux438-ux438ux441ux43fux43eux43bux43dux435ux43dux438ux435}
+
+\hypertarget{содержательный-rcov-и-исполнение}{}
+
+\textbf{RCOV-content не установлен.} Для числителя требуется подтверждение всех обязанностей требования, включая граничные и отрицательные случаи, согласованные с действующим ТЗ. В этой редакции ни одно требование не маркируется автоматически как полностью проверенное по наличию ссылок. Это отсутствие установленной оценки, а не утверждение о нулевом качестве требований. Доля успешно исполненных тестов неприменима: прогонов и протоколов результатов нет.
+
+\section{Открытые вопросы}\label{ux43eux442ux43aux440ux44bux442ux44bux435-ux432ux43eux43fux440ux43eux441ux44b}
+
+\hypertarget{открытые-вопросы}{}
+
+\begin{itemize}
+\item
+  Период планировщика 60 секунд в SWR-SES-016 не имеет отдельного критерия измерения в TC-SES-010; граничный отказ проверяется, период --- нет.
+\item
+  Для каждого unverified требуется разложение текста на отдельные обязанности и сверка с конкретным шагом/ожидаемым исходом TC.
+\item
+  Кейсы выдачи и повторного чтения результата сверяются с неизменённым ТЗ: согласованная запись вердикта, сохранение результата и разграничение доступа.
+\item
+  Доменная схема ID сохранена; замечание о SR-NNN требует отдельного согласованного решения по миграции.
+\item
+  В SWR-ELG-018 ещё не согласованы максимальная разрядность и бюджет редакционной генерации. Новые ELG определения остаются кандидатами; структурная цепочка не означает утверждения редакции.
+\end{itemize}
+
+\subsection{Незамкнутые и частичные связи}\label{ux43dux435ux437ux430ux43cux43aux43dux443ux442ux44bux435-ux438-ux447ux430ux441ux442ux438ux447ux43dux44bux435-ux441ux432ux44fux437ux438}
+
+\hypertarget{незамкнутые-и-частичные-связи}{}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1405}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1405}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1405}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1405}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4380}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+SR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SWR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+TC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Статус
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Причина
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+SR-ELG-004 & SWR-ELG-018 & TC-ELG-018 & partial & Для обязанности «Ограниченное вычисление и разделение отказов» назначена карточка «Отмена и технический отказ». Полнота всех условий не подтверждена. Максимальная разрядность и бюджет редакционной генерации в SWR требуют согласования; полный количественный критерий прекращения пока не определён. \\
+SR-ELG-008 & SWR-ELG-018 & TC-ELG-018 & partial & Для обязанности «Ограниченное вычисление и разделение отказов» назначена карточка «Отмена и технический отказ». Полнота всех условий не подтверждена. Максимальная разрядность и бюджет редакционной генерации в SWR требуют согласования; полный количественный критерий прекращения пока не определён. \\
+SR-SES-006 & SWR-SES-016 & TC-SES-010 & partial & Для обязанности «Фоновый контроль» назначена карточка «Полный запрос на границе срока». Полнота всех условий не подтверждена. TC-SES-010 проверяет отказ на границе D при задержанном планировщике; отдельная проверка планового периода 60 секунд не задана. \\
+SR-SES-012 & SWR-KNAP-009 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-SYS-004 & SWR-SES-004 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-SYS-006 & SWR-SES-016 & TC-SES-010 & partial & Для обязанности «Фоновый контроль» назначена карточка «Полный запрос на границе срока». Полнота всех условий не подтверждена. TC-SES-010 проверяет отказ на границе D при задержанном планировщике; отдельная проверка планового периода 60 секунд не задана. \\
+SR-SYS-007 & SWR-SYS-006 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+\end{longtable}
+}
+
+\section{Порядок закрытия}\label{ux43fux43eux440ux44fux434ux43eux43a-ux437ux430ux43aux440ux44bux442ux438ux44f}
+
+\hypertarget{порядок-закрытия}{}
+
+Назначить отсутствующие связи и уточнить TC для непроверенных обязанностей; проверить соответствие карточек неизменённому ТЗ; повторить документарную инспекцию. После правок пересоздать матрицу и сравнить инвентаризацию. Только отдельный протокол с фактическими результатами может подтвердить исполнение.
+
+
+\end{document}

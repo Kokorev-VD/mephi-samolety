@@ -5,8 +5,17 @@
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[utf8]{inputenc}
+  \usepackage{cmap}
   \usepackage[T2A]{fontenc}
-  \usepackage{newtxtext,newtxmath}
+  % Tempora retains Times-like text and provides Cyrillic bold/italic shapes.
+  \usepackage{tempora,newtxmath}
+  \DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+  \DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+  \DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+  \DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+  \DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+  \DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
 \else
   \usepackage{fontspec}
   \IfFontExistsTF{Times New Roman}
@@ -26,6 +35,7 @@
 \setlength{\parskip}{2pt}
 \setlength{\emergencystretch}{3em}
 \usepackage{graphicx,booktabs,longtable,array,tabularx,calc,etoolbox}
+\newcounter{none} % Pandoc 3.9 uses this counter for unnumbered longtables.
 \usepackage{enumitem}
 \setlist[itemize]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
 \setlist[enumerate]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
@@ -39,11 +49,12 @@
 \usepackage{xurl}
 \usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
 \usepackage{bookmark}
-\hypersetup{pdftitle={Методика идентификаторов},pdfauthor={Анохин Г.А.},pdfsubject={Криптотренажёр mephi-12}}
+\hypersetup{pdftitle={Методика идентификаторов},pdfauthor={Редактор},pdfsubject={Криптотренажёр mephi-12}}
 \urlstyle{same}
 \pagestyle{plain}
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{2}
+\listfiles
 
 \begin{document}
 \hypersetup{pageanchor=false}
@@ -59,14 +70,14 @@
   {\large Платформа для изучения и практики курса по криптографии\par}
   {\large Криптотренажёр mephi-12\par}
   \vspace{0.7cm}
-  {\large Версия 0.4\par}
-  {\large Редакция от 20.11.2026\par}
+  {\large Версия 0.5\par}
+  {\large Редакция от 04.12.2026\par}
   \vspace{1cm}
   \begin{tabularx}{\textwidth}{@{}p{3.4cm}Xp{4cm}@{}}
     \toprule
-    Роль & ФИО & Подпись / Дата \\
+    Действие & Роль & Подпись / Дата \\
     \midrule
-    Разработал & Анохин Г.А. & \\
+    Разработал & Редактор & \\
     \addlinespace[6pt]
     Согласовано & & \\
     \addlinespace[6pt]
@@ -84,9 +95,9 @@
 \noindent
 \begin{tabularx}{\textwidth}{@{}p{1.2cm}p{2cm}p{2.5cm}Xp{1.8cm}@{}}
 \toprule
-Версия & Дата & Автор & Содержание изменения & Утвердил \\
+Версия & Дата & Роль & Содержание изменения & Утвердил \\
 \midrule
-0.4 & 20.11.2026 & Анохин Г.А. & Уточнены границы доменов для мероприятий и личных сессий с сохранением действующих обозначений. & \\
+0.5 & 04.12.2026 & Редактор & Учтены замечания feedback/1.md: сквозные ID и отдельный домен, разделение описаний системы и проектных записей, согласование выдачи результатов. & \\
 \bottomrule
 \end{tabularx}
 \endgroup
@@ -98,94 +109,52 @@
 
 \hypertarget{методика-идентификаторов}{}
 
-Версия 0.4 от 20.11.2026. Ответственный: Анохин Г.А. Методика действует для требований этой редакции.
+Версия 0.5 от 04.12.2026. Методика задаёт постоянные обозначения требований и проверочных кейсов всего комплекта.
 
-\section{Область действия}\label{ux43eux431ux43bux430ux441ux442ux44c-ux434ux435ux439ux441ux442ux432ux438ux44f}
+\section{Форматы и область уникальности}\label{ux444ux43eux440ux43cux430ux442ux44b-ux438-ux43eux431ux43bux430ux441ux442ux44c-ux443ux43dux438ux43aux430ux43bux44cux43dux43eux441ux442ux438}
 
-\hypertarget{область-действия}{}
-
-Идентификатор (ID) --- постоянное обозначение одной записи. По нему читатель может перейти от обещания заказчику к обязанности программы и далее к описанию проверки. Например, {\href{../../02\_Техническое\_задание/Техническое\_задание.pdf\#ts-req-func-event-publish}{\texttt{TS.\allowbreak{}REQ.\allowbreak{}FUNC.\allowbreak{}EVENT.\allowbreak{}PUBLISH}}} требует показывать опубликованную работу в расписании её группы. {\href{../../04\_Системные\_требования/DOC-05\_Системные\_требования.pdf\#sr-cfg-008}{SR-CFG-008}} описывает, что должен увидеть студент. {\href{../../07\_Программные\_требования/DOC-06\_Программные\_требования.pdf\#swr-cfg-008}{SWR-CFG-008}} определяет действия программы при публикации, а {\href{../../10\_Верификация\_и\_тестирование/DOC-10\_План\_верификации.pdf\#tc-cfg-008}{TC-CFG-008}} описывает проверку этого перехода.
-
-Буквы в начале системного или программного требования обозначают вид записи, средняя часть --- область функций (домен), последние три цифры --- порядковый номер внутри этой области. В техническом задании действуют собственные маркеры с точками. Оба способа обозначения используются в \href{https://github.com/Kokorev-VD/mephi-samolety/blob/main/docs/README.md}{текущей редакции}.
-
-В исходной \href{https://github.com/Kokorev-VD/mephi-samolety/blob/main/notes/methodology/id-methodology.md}{методике комплекта} используются плоские номера \texttt{SR-001}, \texttt{SWR-001}. Они не переименовываются этой редакцией. При переносе редактор указывает соответствие между прежним и новым обозначением; оно должно подтверждаться смыслом требования. Совпадение номера не доказывает совпадение смысла.
-
-\section{Форматы}\label{ux444ux43eux440ux43cux430ux442ux44b}
-
-\hypertarget{форматы}{}
+\hypertarget{форматы-и-область-уникальности}{}
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3200}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6800}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Объект
+Тип записи
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Обозначение
+Формат
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Отдельный атрибут
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Документ & \texttt{DOC-NN}; для подсистем допускается суффикс \texttt{.N} \\
-Системное требование & \texttt{SR-\allowbreak{}ДОМЕН-\allowbreak{}NNN} \\
-Программное требование & \texttt{SWR-\allowbreak{}ДОМЕН-\allowbreak{}NNN} \\
-Описательный проверочный кейс & \texttt{TC-\allowbreak{}ДОМЕН-\allowbreak{}NNN} \\
-Зарегистрированное замечание & \texttt{DEF-NNN} \\
+Системное требование & \texttt{SR-NNN} & Домен \\
+Программное требование & \texttt{SWR-NNN} & Домен \\
+Проверочный кейс & \texttt{TC-NNN} & Домен \\
 \end{longtable}
 }
 
-Номер начинается с \texttt{001}; для SR, SWR и TC он выдаётся отдельно внутри каждого домена. В обозначении используются латинские буквы, цифры и обычный дефис. Маркеры требований действующего ТЗ, например {\href{../../02\_Техническое\_задание/Техническое\_задание.pdf\#ts-req-func-session-create}{\texttt{TS.\allowbreak{}REQ.\allowbreak{}FUNC.\allowbreak{}SESSION.\allowbreak{}CREATE}}}, сохраняются в исходном виде.
+Нумерация сквозная в пределах каждого типа по всему комплекту, начинается с 001. Домен является отдельным полем и описывает область функций, например AUTH, SES, CFG, KNAP, BDR, ELG или SYS. При переносе между разделами, смене названия подсистемы и уточнении её домена идентификатор сохраняется. Один объект имеет одно определение; повторное включение общей главы в разные печатные документы использует то же определение.
 
-{\def\LTcaptype{none} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2952}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4096}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2952}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Домен
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Область
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Владелец по плану
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-\texttt{AUTH} & Учётные записи, подтверждение группы через МИФИ и назначение преподавателю управляемых групп & Кокорев \\
-\texttt{SES} & Сессии задач и планировщик & Анохин \\
-\texttt{KNAP} & Ранцевые криптосистемы & Георгиев \\
-\texttt{BDR} & Учебная бэкдор-атака & Минасов \\
-\texttt{ELG} & Эль-Гамаль & Портнов \\
-\texttt{CFG} & Шаблоны наборов задач, контрольные мероприятия, расписание групп и модерация & Самбьюи \\
-\texttt{SYS} & Общие требования и интеграция & Редактор совместно с владельцами \\
-\end{longtable}
-}
+\section{Реестр и жизненный цикл}\label{ux440ux435ux435ux441ux442ux440-ux438-ux436ux438ux437ux43dux435ux43dux43dux44bux439-ux446ux438ux43aux43b}
 
-\section{Правила ведения}\label{ux43fux440ux430ux432ux438ux43bux430-ux432ux435ux434ux435ux43dux438ux44f}
+\hypertarget{реестр-и-жизненный-цикл}{}
 
-\hypertarget{правила-ведения}{}
+\href{https://github.com/Kokorev-VD/mephi-samolety/blob/main/docs/02_\%D0\%9E\%D0\%B1\%D1\%89\%D0\%B8\%D0\%B5_\%D1\%81\%D0\%BE\%D0\%B3\%D0\%BB\%D0\%B0\%D1\%88\%D0\%B5\%D0\%BD\%D0\%B8\%D1\%8F/\%D0\%A0\%D0\%B5\%D0\%B5\%D1\%81\%D1\%82\%D1\%80_\%D0\%B8\%D0\%B4\%D0\%B5\%D0\%BD\%D1\%82\%D0\%B8\%D1\%84\%D0\%B8\%D0\%BA\%D0\%B0\%D1\%82\%D0\%BE\%D1\%80\%D0\%BE\%D0\%B2.csv}{Единый реестр} хранит ID, тип, домен, состояние, прежнее обозначение и путь определения. Состояния: active, reserved, retired. Выдача следующего номера выполняется после максимального номера, встречающегося в реестре данного типа, включая reserved и retired. Отменённая запись остаётся с причиной и ссылкой на замену; номер навсегда закреплён за исходным объектом. Изменение проверяемой обязанности оформляется новой записью и отношением замены; редакционная правка сохраняет ID.
 
-Исторический код домена \texttt{CFG} сохраняется при уточнении названия. Для требований к выдаче и обработке личной сессии применяется \texttt{SES}, в том числе когда сессия начата из расписания контрольных мероприятий. Автор выдаёт свободный ID в своём домене. Один ID обозначает одну проверяемую обязанность или неделимую реакцию на событие. При уточнении того же требования ID сохраняется. Для замены другим требованием указываются старый и новый ID; отменённый номер повторно не выдаётся. Перенос между файлами не меняет ID.
+Миграция 04.12.2026 сопоставляет 177 прежних доменных обозначений с 60 SR, 74 SWR и 43 TC. Это изменение формы идентификации существующих объектов. Прежние обозначения зафиксированы в поле previous\_id; принадлежность домену перенесена в domain. Примеры плоских номеров прежней методики не являлись определениями действующих требований и сохраняются в историческом трекере. Дополнительно зарегистрированы SR-061, SWR-075 и TC-044 для согласованной отложенной выдачи результатов. Следующие свободные номера --- SR-062, SWR-076 и TC-045.
 
-Каждое требование содержит формулировку, источник, приоритет и способ проверки. Общие значения этих полей можно задать перед группой требований. Приоритеты: обязательный, желательный, необязательный. Приоритет требования не заменяет состояние документа или факт его согласования.
+\section{Ссылки и трассировка}\label{ux441ux441ux44bux43bux43aux438-ux438-ux442ux440ux430ux441ux441ux438ux440ux43eux432ux43aux430}
 
-В источнике указывается требование ТЗ, более высокого уровня или предметный сценарий. Если исходные документы расходятся, связь сопровождается пояснением; её нельзя выдавать за полное соответствие. Общее требование определяется один раз. В родительских документах и таблицах используются ссылки на его определение.
+\hypertarget{ссылки-и-трассировка}{}
 
-\section{Трассировка}\label{ux442ux440ux430ux441ux441ux438ux440ux43eux432ux43aux430}
+Заголовок определения содержит ID, следующий атрибут --- домен. Постоянный якорь равен ID в нижнем регистре. Ссылки и CSV указывают точное определение; диапазон номеров служит навигации и сохраняет явные границы. Связи SR → SWR → TC подтверждаются содержанием обязанности и кейса, а не равенством числовой части. Кейс описывает условия, действие и ожидаемый результат; результат фактической проверки учитывается отдельно.
 
-\hypertarget{трассировка}{}
-
-Для подготовленных программных требований указываются реальные системные источники. Связи с TC добавляются после подготовки самих кейсов. До этого в таблице указывается описательный способ проверки без вымышленного номера TC.
-
-Полную матрицу SR, SWR и TC ведёт Портнов. Автор домена передаёт ему свои определения и связи. Назначение номера кейсу не означает, что проверка выполнена. DEF присваивается только зарегистрированному замечанию фактической инспекции.
-
-История: 05.11.2026 --- подготовлена рабочая редакция для второго спринта; сохранены {\href{../../04\_Системные\_требования/DOC-05\_Системные\_требования.pdf\#sr-ses-001}{SR-SES-001}}--{\href{../../04\_Системные\_требования/DOC-05\_Системные\_требования.pdf\#sr-ses-010}{SR-SES-010}}, добавлено правило учёта времени поступления ответа.
-
-20.11.2026 --- уточнены области обозначений CFG и SES для контрольного мероприятия и индивидуального прохождения.
+DOC-NN обозначает документ, а не требование. Для замечаний применяется отдельный реестр DEF-NNN по процедуре инспекции. Маркеры разделов ТЗ TS.REQ.* сохраняют своё назначение. Коды вопросов чек-листов CL-* также относятся к отдельному пространству обозначений.
 
 
 \end{document}

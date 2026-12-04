@@ -5,8 +5,17 @@
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[utf8]{inputenc}
+  \usepackage{cmap}
   \usepackage[T2A]{fontenc}
-  \usepackage{newtxtext,newtxmath}
+  % Tempora retains Times-like text and provides Cyrillic bold/italic shapes.
+  \usepackage{tempora,newtxmath}
+  \DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+  \DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+  \DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+  \DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+  \DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+  \DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
 \else
   \usepackage{fontspec}
   \IfFontExistsTF{Times New Roman}
@@ -26,6 +35,7 @@
 \setlength{\parskip}{2pt}
 \setlength{\emergencystretch}{3em}
 \usepackage{graphicx,booktabs,longtable,array,tabularx,calc,etoolbox}
+\newcounter{none} % Pandoc 3.9 uses this counter for unnumbered longtables.
 \usepackage{enumitem}
 \setlist[itemize]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
 \setlist[enumerate]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
@@ -39,11 +49,12 @@
 \usepackage{xurl}
 \usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
 \usepackage{bookmark}
-\hypersetup{pdftitle={Глоссарий},pdfauthor={Анохин Г.А.},pdfsubject={Криптотренажёр mephi-12}}
+\hypersetup{pdftitle={Глоссарий},pdfauthor={Редактор},pdfsubject={Криптотренажёр mephi-12}}
 \urlstyle{same}
 \pagestyle{plain}
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{2}
+\listfiles
 
 \begin{document}
 \hypersetup{pageanchor=false}
@@ -59,14 +70,14 @@
   {\large Платформа для изучения и практики курса по криптографии\par}
   {\large Криптотренажёр mephi-12\par}
   \vspace{0.7cm}
-  {\large Версия 0.4\par}
-  {\large Редакция от 20.11.2026\par}
+  {\large Версия 0.5\par}
+  {\large Редакция от 04.12.2026\par}
   \vspace{1cm}
   \begin{tabularx}{\textwidth}{@{}p{3.4cm}Xp{4cm}@{}}
     \toprule
-    Роль & ФИО & Подпись / Дата \\
+    Действие & Роль & Подпись / Дата \\
     \midrule
-    Разработал & Анохин Г.А. & \\
+    Разработал & Редактор & \\
     \addlinespace[6pt]
     Согласовано & & \\
     \addlinespace[6pt]
@@ -84,9 +95,9 @@
 \noindent
 \begin{tabularx}{\textwidth}{@{}p{1.2cm}p{2cm}p{2.5cm}Xp{1.8cm}@{}}
 \toprule
-Версия & Дата & Автор & Содержание изменения & Утвердил \\
+Версия & Дата & Роль & Содержание изменения & Утвердил \\
 \midrule
-0.4 & 20.11.2026 & Анохин Г.А. & Различены группа студента и управляемые группы преподавателя, повторное прохождение, срок контрольной и срок практики. & \\
+0.5 & 04.12.2026 & Редактор & Учтены замечания feedback/1.md: сквозные ID и отдельный домен, разделение описаний системы и проектных записей, согласование выдачи результатов. & \\
 \bottomrule
 \end{tabularx}
 \endgroup
@@ -98,7 +109,7 @@
 
 \hypertarget{глоссарий}{}
 
-Версия 0.4 от 20.11.2026. Ответственный --- Анохин Г.А.
+Версия 0.5 от 04.12.2026. Ответственный --- редактор
 
 Криптотренажёр --- учебная платформа, на которой преподаватель готовит работы по курсу, а студент получает условия, сдаёт ответы и читает результаты. Ниже разобраны обозначения, которые встречаются в техническом задании, требованиях и описаниях проверок.
 
@@ -169,7 +180,9 @@
 
 \hypertarget{как-читать-ссылки-на-требования}{}
 
-\textbf{Контракт} описывает, какие данные принимает участник взаимодействия, что гарантирует в ответ и по каким причинам может отказать. \textbf{Системное требование} (SR) описывает результат, который должна обеспечить платформа. \textbf{Программное требование} (SWR) определяет обязанность компонента программы для получения этого результата. \textbf{Проверочный сценарий} (TC) задаёт исходные условия, действия и ожидаемый результат. \textbf{Трассировка} связывает эти записи по идентификаторам. \textbf{Формальная инспекция} (ФИ) --- разбор определённой редакции документа назначенными участниками с регистрацией замечаний и решения. Порядок чтения обозначений приведён в {\href{Методика\_идентификаторов.pdf\#форматы}{методике идентификаторов}}.
+\textbf{Контракт} описывает, какие данные принимает участник взаимодействия, что гарантирует в ответ и по каким причинам может отказать. \textbf{Системное требование} (SR) описывает результат, который должна обеспечить платформа. \textbf{Программное требование} (SWR) определяет обязанность компонента программы для получения этого результата. \textbf{Проверочный сценарий} (TC) задаёт исходные условия, действия и ожидаемый результат. \textbf{Трассировка} связывает эти записи по идентификаторам. \textbf{Формальная инспекция} (ФИ) --- разбор определённой редакции документа назначенными участниками с регистрацией замечаний и решения. Порядок чтения обозначений приведён в {\href{./Методика\_идентификаторов.pdf\#форматы-и-область-уникальности}{методике идентификаторов}}.
+
+\textbf{Отложенная выдача результатов.} Результаты контрольной доступны студенту с момента closesAt; до этой границы публичное представление имеет WITHHELD и result=null. Внутренний вердикт сохраняется сразу после проверки. Практика, уполномоченные преподаватель и администратор получают текущий результат сразу. resultsAvailable описывает режим доступа к выдаче, а не готовность вердикта.
 
 
 \end{document}

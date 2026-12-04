@@ -7,6 +7,13 @@
   \usepackage[T2A]{fontenc}
   % Tempora retains Times-like text and provides Cyrillic bold/italic shapes.
   \usepackage{tempora,newtxmath}
+  \DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+  \DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+  \DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+  \DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+  \DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+  \DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
 \else
   \usepackage{fontspec}
   \IfFontExistsTF{Times New Roman}
@@ -66,7 +73,7 @@
   \vspace{1cm}
   \begin{tabularx}{\textwidth}{@{}p{3.4cm}Xp{4cm}@{}}
     \toprule
-    Роль & ФИО & Подпись / Дата \\
+    Действие & Роль & Подпись / Дата \\
     \midrule
     Разработал & @@AUTHOR@@ & \\
     \addlinespace[6pt]
@@ -86,7 +93,7 @@
 \noindent
 \begin{tabularx}{\textwidth}{@{}p{1.2cm}p{2cm}p{2.5cm}Xp{1.8cm}@{}}
 \toprule
-Версия & Дата & Автор & Содержание изменения & Утвердил \\
+Версия & Дата & Роль & Содержание изменения & Утвердил \\
 \midrule
 @@VERSION@@ & @@DATE@@ & @@CHANGE_AUTHOR@@ & @@CHANGE@@ & \\
 \bottomrule

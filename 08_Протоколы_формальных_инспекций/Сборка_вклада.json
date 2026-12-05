@@ -1,0 +1,107 @@
+[
+  {
+    "id": "DOC-03",
+    "source": "docs/03_ПУКПО_План_управления_конфигурацией/DOC-03_ПУКПО.tex",
+    "sha256": "ad9a8ecc414a25b0a76cceae5233092756a3bc11c1f74ed7a78c29c798f2f32a",
+    "pdf": "docs/03_ПУКПО_План_управления_конфигурацией/DOC-03_ПУКПО.pdf",
+    "engine": "/Library/TeX/texbin/xelatex"
+  },
+  {
+    "id": "DOC-04",
+    "source": "docs/06_Процедура_формальной_инспекции/DOC-04_Процедура_формальной_инспекции.tex",
+    "sha256": "c300be6fc607ef7cce8cba546bef4bbd679a9cb81ea7a943ac9bdab489b21e7f",
+    "pdf": "docs/06_Процедура_формальной_инспекции/DOC-04_Процедура_формальной_инспекции.pdf",
+    "engine": "/Library/TeX/texbin/xelatex"
+  },
+  {
+    "id": "DOC-06",
+    "source": "docs/07_Программные_требования/DOC-06_Программные_требования.tex",
+    "sha256": "7341bf9e53a5ebf48cd031d6e494ec5001f8c8ec8ec4f77e30b45a371686b016",
+    "pdf": "docs/07_Программные_требования/DOC-06_Программные_требования.pdf",
+    "engine": "/Library/TeX/texbin/xelatex"
+  },
+  {
+    "id": "DOC-06.2",
+    "source": "docs/07_Программные_требования/DOC-06.2_Сессии_задач_и_планировщик.tex",
+    "sha256": "55628b7165536b629be35ceecd9885e450890048f7801184a5bb74a72bdd3885",
+    "pdf": "docs/07_Программные_требования/DOC-06.2_Сессии_задач_и_планировщик.pdf",
+    "engine": "/Library/TeX/texbin/xelatex"
+  },
+  {
+    "id": "DOC-06.3",
+    "source": "docs/07_Программные_требования/DOC-06.3_Ранцевые_криптосистемы.tex",
+    "sha256": "860460b246f9dfdfc9ae4e422b08374fb809af4c02b642364c4b56943a43ef77",
+    "pdf": "docs/07_Программные_требования/DOC-06.3_Ранцевые_криптосистемы.pdf",
+    "engine": "/Library/TeX/texbin/xelatex"
+  },
+  {
+    "id": "DOC-06.4",
+    "source": "docs/07_Программные_требования/DOC-06.4_Бэкдор.tex",
+    "sha256": "7d356c7259aa76590936e1f3e35f5f927105e541cf5ee3747399d00d5ff5027e",
+    "pdf": "docs/07_Программные_требования/DOC-06.4_Бэкдор.pdf",
+    "engine": "/Library/TeX/texbin/xelatex"
+  },
+  {
+    "id": "DOC-08",
+    "source": "docs/09_Архитектура_и_API/DOC-08_Справочник_API.tex",
+    "sha256": "e94f7eff09e7c76b7401c32faebc5db566f730ff5234091b7b65776606cd3c54",
+    "pdf": "docs/09_Архитектура_и_API/DOC-08_Справочник_API.pdf",
+    "engine": "/Library/TeX/texbin/xelatex"
+  },
+  {
+    "id": "DOC-09",
+    "source": "docs/05_Трассировка/DOC-09_Матрица.tex",
+    "sha256": "0ff4f8d747bf342c95d59c3f08efdaff42b7ab3ce9eb13027cf6c0a912b0d485",
+    "pdf": "docs/05_Трассировка/DOC-09_Матрица.pdf",
+    "engine": "/Library/TeX/texbin/xelatex"
+  },
+  {
+    "id": "DOC-10",
+    "source": "docs/10_Верификация_и_тестирование/DOC-10_План_верификации.tex",
+    "sha256": "be70930be77cde7c46c41f253fa0e43f0ddf576ef3edcdfc3aaad4f0a7b2281d",
+    "pdf": "docs/10_Верификация_и_тестирование/DOC-10_План_верификации.pdf",
+    "engine": "/Library/TeX/texbin/xelatex"
+  },
+  {
+    "id": "DOC-11",
+    "source": "docs/10_Верификация_и_тестирование/DOC-11_Интеграционное_тестирование.tex",
+    "sha256": "4ce1d09abe330cef15311c8d69626d55d1de02abcecfc20d988c45a9ac236326",
+    "pdf": "docs/10_Верификация_и_тестирование/DOC-11_Интеграционное_тестирование.pdf",
+    "engine": "/Library/TeX/texbin/xelatex"
+  },
+  {
+    "id": "DOC-13.2",
+    "source": "docs/08_Протоколы_формальных_инспекций/DOC-13.2_ФИ-ПУКПО.tex",
+    "sha256": "783c65aa72115597c23ff3079b3d7f9cb8f1aa81647ad30a9824929d462c983b",
+    "pdf": "docs/08_Протоколы_формальных_инспекций/DOC-13.2_ФИ-ПУКПО.pdf",
+    "engine": "/Library/TeX/texbin/xelatex"
+  },
+  {
+    "id": "Листы",
+    "source": "docs/08_Протоколы_формальных_инспекций/Листы_проверки_вклада.tex",
+    "sha256": "735565a29b25a8375979cd6ef8b5a5a8709eedaf9b5fcc998edbe90acc61dad8",
+    "pdf": "docs/08_Протоколы_формальных_инспекций/Листы_проверки_вклада.pdf",
+    "engine": "/Library/TeX/texbin/xelatex"
+  },
+  {
+    "id": "DOC-14",
+    "source": "docs/12_Прочее/DOC-14_Покрытие.tex",
+    "sha256": "a54201da2e8c63f96fda11701e1722e90471b7c91bdd416e434b150d1a89c1d7",
+    "pdf": "docs/12_Прочее/DOC-14_Покрытие.pdf",
+    "engine": "/Library/TeX/texbin/xelatex"
+  },
+  {
+    "id": "ID",
+    "source": "docs/02_Общие_соглашения/Методика_идентификаторов.tex",
+    "sha256": "5e2c9e6fc0bbdaa8a415b5cf368ac4fb78d9c268c078a7c2d080b6737ca65856",
+    "pdf": "docs/02_Общие_соглашения/Методика_идентификаторов.pdf",
+    "engine": "/Library/TeX/texbin/xelatex"
+  },
+  {
+    "id": "Предмет",
+    "source": "docs/11_Предметные_спецификации/Учебные_задачи.tex",
+    "sha256": "5908e33a5061318b7b964fe90a75da5700ab5cd254ce484a44c2637c019a0db6",
+    "pdf": "docs/11_Предметные_спецификации/Учебные_задачи.pdf",
+    "engine": "/Library/TeX/texbin/xelatex"
+  }
+]

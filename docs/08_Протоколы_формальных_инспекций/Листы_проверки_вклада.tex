@@ -1,0 +1,283 @@
+% Основной редактируемый источник: LaTeX. Сборка: build_minasov.sh.
+\documentclass[12pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage{cmap}
+  \usepackage[T2A]{fontenc}
+  % Tempora retains Times-like text and provides Cyrillic bold/italic shapes.
+  \usepackage{tempora,newtxmath}
+  \DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+  \DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+  \DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+  \DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+  \DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+  \DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}}
+    {\setmainfont{Libertinus Serif}}
+  \IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{Latin Modern Sans}}
+  \IfFontExistsTF{Menlo}{\setmonofont{Menlo}[Scale=MatchLowercase]}
+    {\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]}
+\fi
+\usepackage[russian]{babel}
+\usepackage{geometry}
+\geometry{left=25mm,right=15mm,top=20mm,bottom=20mm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
+\usepackage{graphicx,booktabs,longtable,array,tabularx,calc,etoolbox,amsmath}
+\newcounter{none} % Pandoc 3.9 uses this counter for unnumbered longtables.
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{longtable}{\small\singlespacing}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{8pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Листы проверки авторского вклада},pdfauthor={Ведущий документарной проверки},pdfsubject={Криптотренажёр mephi-12}}
+\urlstyle{same}
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\listfiles
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  {\large НИЯУ МИФИ\par}
+  \vspace*{3.5cm}
+  {\LARGE\bfseries Листы проверки авторского вклада\par}
+  \vspace{0.5cm}
+  {\large Приложение к DOC-13.1--DOC-13.6\par}
+  \vspace{0.6cm}
+  {\large Платформа для изучения и практики курса по криптографии\par}
+  {\large Криптотренажёр mephi-12\par}
+  \vspace{0.7cm}
+  {\large Версия 1.0\par}
+  {\large Редакция от 05.12.2026\par}
+  \vspace{1cm}
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}Xp{4cm}@{}}
+    \toprule
+    Действие & Роль & Подпись / Дата \\
+    \midrule
+    Разработал & Ведущий документарной проверки & \\
+    \addlinespace[6pt]
+    Согласовано & & \\
+    \addlinespace[6pt]
+    Утверждено & & \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+  {\large Москва, 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\section*{Лист регистрации изменений}
+\addcontentsline{toc}{section}{Лист регистрации изменений}
+\begingroup\small\singlespacing
+\noindent
+\begin{tabularx}{\textwidth}{@{}p{1.2cm}p{2cm}p{2.5cm}Xp{1.8cm}@{}}
+\toprule
+Версия & Дата & Роль & Содержание изменения & Утвердил \\
+\midrule
+1.0 & 05.12.2026 & Ведущий проверки & Зафиксированы применённые критерии, находки, исправления и точный снимок. & \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\clearpage
+\begingroup\small\singlespacing
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Предъявленная редакция и фактический статус}
+Проверка проведена 05.12.2026 по исходникам, перечисленным в последнем
+разделе. Полные SHA-256 и состав снимка находятся в приложенном файле
+\path{Снимок_проверки.json}. Для изменённых технических документов
+исходником служит LaTeX; PDF собирается XeLaTeX в два прохода.
+Снимок базируется на main
+\texttt{959bf8ebbc5207afbdc902921df7267e08be85a2}.
+
+Лист фиксирует документарную проверку предъявленной редакции.
+В состав записи входят замечания, исправления и результаты повторной проверки.
+Критерии взяты из DOC-04 и проектных заметок. Сведения о заседании,
+решение о принятии и подписи оформляются в соответствующем протоколе.
+
+\section{ТЗ и системные требования}
+Применены CL-TZ-001--CL-TZ-008 и общие CL-GEN-001--CL-GEN-015
+в границе ролей, готового учебного примера и выдачи результатов контрольной.
+SR-010 сохранён как самостоятельный подготовленный пример.
+SR-061 прослеживается к SWR-075 и TC-044; дополнительные сквозные кейсы
+проверяют отправку решения, чтение сессии и историю до и после
+\texttt{closesAt}. Личный срок сессии не заменяет момент выдачи результата.
+Преподаватель с действующим доступом и администратор получают
+текущий результат; студент самостоятельной практики --- сразу.
+
+Материал для ФИ-СТ предъявляется ведущему по DOC-13.3.
+Перенумерация не изменяет историю: прежние обозначения хранятся
+в \texttt{previous\_id}. Общие обязательства имеют один канонический
+источник и не повторяются под новыми номерами в доменном дополнении.
+Полнота всех независимых разделов остальных авторов этим листом не заявлена.
+
+\section{ПУКПО}
+К DOC-03 применены CL-CM-001--CL-CM-008.
+Установлены управляемые исходники, производные представления, состояния
+подготовки, проверки и выпуска, правила истории ID и регистрации замечаний.
+Сборка воспроизводится командой \texttt{sh build\_minasov.sh};
+сведения заседания и принятия оформляются в протоколе инспекции.
+Устаревшее указание на доменную схему 0.4 заменено сквозной схемой.
+Правило LaTeX/PDF приведено в соответствие с фактическим составом.
+Этот заполненный лист прилагается к DOC-13.2; поля заседания в протоколе
+оставлены для фактических сведений уполномоченных участников.
+
+\section{Программные требования SES, KNAP и BDR}
+К DOC-06.2, DOC-06.3 и DOC-06.4 применены CL-SWR-001--CL-SWR-008.
+Входы, условия, выходы, владелец решения и сохраняемые состояния
+сопоставлены с API и проверочными кейсами.
+Время контрольной: \(D=\min(createdAt+20\,\text{мин},closesAt)\).
+Срок фиксации ответа \(L=t_{in}+60\,\text{с}\) и строгое условие
+фиксации до \(L\) сохранены. Для практики результат виден сразу;
+для студента контрольной проекция до \texttt{closesAt} скрывает
+вердикт, диагностику и итоговое состояние, сохраняя внутренний результат.
+
+В DOC-06.3 устранена безусловная выдача HTTP 200: приём ответа
+контрольной до \texttt{closesAt} согласован с HTTP 202 и SWR-075.
+Расчётное объяснение вынесено в предметную спецификацию.
+DOC-06.4 содержит шесть программных обязательств SWR-092--SWR-097.
+Готовый пример выдаёт три непустые части; отказы 401/403/500
+не меняют сессии, попытки и историю. Математический пример показывает
+раскрытие параметров и не выдаётся за корректное стандартное расшифрование.
+Лист предназначен также для приложения к DOC-13.4.
+
+\section{Архитектура и API}
+Применены CL-API-001--CL-API-008 к редакторской сборке DOC-08 v1.5.
+Сохранены 28 операций, входы, роли, результаты, ошибки и приложение сессий.
+Разбор 11 JSON-примеров подтвердил синтаксическую корректность.
+Для \texttt{GET /api/backdoor/editorial} отсутствуют тело и параметры;
+HTTP 200 содержит строки \texttt{statement},
+\texttt{demonstrationResult}, \texttt{explanation}.
+Материал независим от частного условия или ответа контрольной.
+
+До \texttt{closesAt} успешный приём решения контрольной возвращает
+HTTP 202 и поля \texttt{problemId}, \texttt{requestId},
+\texttt{resultsAvailable:false}; исход проверки из ответа не раскрывается.
+В чтении сессии применяется \texttt{WITHHELD} и \texttt{result:null}.
+История использует режим каждой родительской сессии без добавления
+нового флага в каждую запись. Предметные пределы и специальные
+отказы кандидатного раздела Эль-Гамаля оставлены открытыми с указанием
+ответственного домена. Лист прилагается к DOC-13.5 как проверка
+редакторского вклада и не подменяет согласование этих пределов владельцем.
+
+\section{Трассировка и верификация}
+Применены CL-VER-001--CL-VER-008, CL-INT-001--CL-INT-008
+и общие критерии ссылок и редакций.
+DOC-11 содержит 24 описательных сценария TC-049--TC-072;
+TC-045--TC-048 добавлены к DOC-10 для BDR.
+У кейсов указаны исходное состояние, действия, ожидаемый результат,
+основания и критерий. Роли исполнения и разбор отклонений определены
+отдельно. Во всех добавленных строках \texttt{execution=not\_run}.
+
+Реестр: 61 SR, 97 SWR и 72 TC. Из SWR шестнадцать имеют состояние
+\texttt{reserved}. Матрица содержит 408 уникальных троек, текущий вклад ---
+159. Все 28 новых TC имеют связи. У 92 из 97 SWR назначен TC;
+структурная доля \(92/97=94{,}8\%\) не означает содержательную полноту.
+Ссылки CSV согласованы с существующими LaTeX-источниками и якорями.
+Лист служит авторским материалом к DOC-13.6; выполнение тестов продукта
+не проводилось.
+
+\section{Замечания и подтверждение исправлений}
+Локальные номера AR относятся только к этой документарной проверке и
+не заменяют официальный реестр DEF. Ответственная роль по исправлениям ---
+редактор комплекта; контрольное условие --- повторная независимая проверка.
+\begin{longtable}{@{}p{1.4cm}p{2cm}p{6cm}p{5cm}@{}}
+\toprule Номер & Тип & Наблюдение & Закрытие \\
+\midrule\endhead
+AR-01 & Major, CONTENT & TC-058 использовал U2 из чужой группы при ожидаемом успешном старте. & Введён U3 из G1; тот же контрпример повторён рецензентом. \\
+AR-02 & Minor, LINK & Формы DOC-11 ссылались на исторические Markdown-приложения. & Ссылки направлены к действующему PDF API. \\
+AR-03 & Minor, PROCESS & В DOC-11 не были назначены роли исполнения и разбора отклонений. & Добавлен отдельный раздел ролей; рецензент подтвердил полноту. \\
+AR-04 & Minor, ID & В ПУКПО сохранялась доменная схема 0.4; CSV ссылались на прежние исходники. & Применена сквозная схема; ссылки переведены на существующие LaTeX-якоря. \\
+AR-05 & Minor, LINK & Ссылка DOC-06.2 на предметное объяснение вела в DOC-06.3. & Цель исправлена на предметную спецификацию с тем же якорем. \\
+AR-06 & Minor, VERSION & Паспорт DOC-06.3 расходился с титулом. & Редакция и дата согласованы: 1.2 от 05.12.2026. \\
+\bottomrule\end{longtable}
+
+\section{Языковая редактура и заключение}
+Языковая редактура охватывает основной текст, таблицы и приложения.
+При вычитке сохранены термины, формулы, форматы JSON и идентификаторы.
+Повторная сверка подтверждает условия доступа, результаты, сроки
+и сохраняемое состояние, установленные требованиями.
+
+Документарные замечания текущего вклада устранены и предъявлены
+рецензентам повторно. Комплект готов к рассмотрению уполномоченными
+участниками в заявленной границе. Кандидатные параметры Эль-Гамаля,
+фактические прогоны продукта и приёмка остаются за пределами
+этого заключения. Для выпуска требуется точный собранный комплект;
+одобрение иной редакции на него не переносится.
+
+\input{Перечень_проверки_вклада.tex}
+
+\section{Контрольные суммы исходников}
+Файл снимка и этот лист фиксируют одинаковый перечень исходников.
+Лист и сам файл снимка не включены в собственный перечень контрольных сумм.
+\noindent\path{docs/02_Техническое_задание/DOC-02_Техническое_задание.tex}\par
+{\footnotesize\noindent\path{2b89695159cc0f7b8f6a320468807703adf0fc194fab72fa28d57629644ca314}}\par\medskip
+\noindent\path{docs/03_ПУКПО_План_управления_конфигурацией/DOC-03_ПУКПО.tex}\par
+{\footnotesize\noindent\path{ad9a8ecc414a25b0a76cceae5233092756a3bc11c1f74ed7a78c29c798f2f32a}}\par\medskip
+\noindent\path{docs/06_Процедура_формальной_инспекции/DOC-04_Процедура_формальной_инспекции.tex}\par
+{\footnotesize\noindent\path{c300be6fc607ef7cce8cba546bef4bbd679a9cb81ea7a943ac9bdab489b21e7f}}\par\medskip
+\noindent\path{docs/04_Системные_требования/DOC-05_Системные_требования.tex}\par
+{\footnotesize\noindent\path{1305320f67dc769dddc4c99066582973ba18988d558f06bbd9507e1302f15e73}}\par\medskip
+\noindent\path{docs/07_Программные_требования/DOC-06_Программные_требования.tex}\par
+{\footnotesize\noindent\path{7341bf9e53a5ebf48cd031d6e494ec5001f8c8ec8ec4f77e30b45a371686b016}}\par\medskip
+\noindent\path{docs/07_Программные_требования/DOC-06.2_Сессии_задач_и_планировщик.tex}\par
+{\footnotesize\noindent\path{55628b7165536b629be35ceecd9885e450890048f7801184a5bb74a72bdd3885}}\par\medskip
+\noindent\path{docs/07_Программные_требования/DOC-06.3_Ранцевые_криптосистемы.tex}\par
+{\footnotesize\noindent\path{860460b246f9dfdfc9ae4e422b08374fb809af4c02b642364c4b56943a43ef77}}\par\medskip
+\noindent\path{docs/07_Программные_требования/DOC-06.4_Бэкдор.tex}\par
+{\footnotesize\noindent\path{7d356c7259aa76590936e1f3e35f5f927105e541cf5ee3747399d00d5ff5027e}}\par\medskip
+\noindent\path{docs/09_Архитектура_и_API/DOC-08_Справочник_API.tex}\par
+{\footnotesize\noindent\path{e94f7eff09e7c76b7401c32faebc5db566f730ff5234091b7b65776606cd3c54}}\par\medskip
+\noindent\path{docs/10_Верификация_и_тестирование/DOC-10_План_верификации.tex}\par
+{\footnotesize\noindent\path{be70930be77cde7c46c41f253fa0e43f0ddf576ef3edcdfc3aaad4f0a7b2281d}}\par\medskip
+\noindent\path{docs/10_Верификация_и_тестирование/Проверки_бэкдора.tex}\par
+{\footnotesize\noindent\path{9d255b76890b5eb9dd8557833eaab863f499882d407bdc9569eccce581dc0a8b}}\par\medskip
+\noindent\path{docs/10_Верификация_и_тестирование/DOC-11_Интеграционное_тестирование.tex}\par
+{\footnotesize\noindent\path{4ce1d09abe330cef15311c8d69626d55d1de02abcecfc20d988c45a9ac236326}}\par\medskip
+\noindent\path{docs/08_Протоколы_формальных_инспекций/DOC-13.2_ФИ-ПУКПО.tex}\par
+{\footnotesize\noindent\path{783c65aa72115597c23ff3079b3d7f9cb8f1aa81647ad30a9824929d462c983b}}\par\medskip
+\noindent\path{docs/02_Общие_соглашения/Методика_идентификаторов.tex}\par
+{\footnotesize\noindent\path{5e2c9e6fc0bbdaa8a415b5cf368ac4fb78d9c268c078a7c2d080b6737ca65856}}\par\medskip
+\noindent\path{docs/02_Общие_соглашения/Реестр_идентификаторов.csv}\par
+{\footnotesize\noindent\path{87ddc75726d4767233e68858b17b916b1d2f4b33c76ce104ab099e409ce370e0}}\par\medskip
+\noindent\path{docs/05_Трассировка/DOC-09_Матрица.tex}\par
+{\footnotesize\noindent\path{0ff4f8d747bf342c95d59c3f08efdaff42b7ab3ce9eb13027cf6c0a912b0d485}}\par\medskip
+\noindent\path{docs/05_Трассировка/DOC-09_Матрица.csv}\par
+{\footnotesize\noindent\path{14419272fd83c20e9fcd9000177e7c0c973912f8684b5432092c0535fc0ff83f}}\par\medskip
+\noindent\path{docs/05_Трассировка/DOC-09_Вклад_Минасова.csv}\par
+{\footnotesize\noindent\path{5f53c37afb721cfaf091b50934701e1aa46ada0bb52f71abff8c9372d8d93570}}\par\medskip
+\noindent\path{docs/12_Прочее/DOC-14_Покрытие.tex}\par
+{\footnotesize\noindent\path{a54201da2e8c63f96fda11701e1722e90471b7c91bdd416e434b150d1a89c1d7}}\par\medskip
+\noindent\path{docs/11_Предметные_спецификации/Учебные_задачи.tex}\par
+{\footnotesize\noindent\path{5908e33a5061318b7b964fe90a75da5700ab5cd254ce484a44c2637c019a0db6}}\par\medskip
+\noindent\path{docs/11_Предметные_спецификации/Бэкдор_пример.tex}\par
+{\footnotesize\noindent\path{01b5639fd361064a65d0b4ab78913de1d349d065db7fe9ec71a55197107acb30}}\par\medskip
+\noindent\path{docs/build_tex.py}\par
+{\footnotesize\noindent\path{9a1c0480805acb2255b234788d7dd1cc5ce32baa09cfb2774db8f9fcbf3dd975}}\par\medskip
+\noindent\path{docs/08_Протоколы_формальных_инспекций/Перечень_проверки_вклада.tex}\par
+{\footnotesize\noindent\path{faeb35011708e98b595ab91eb0332bc5c6169dcdb03fb1ce66758ef5f4c29cc2}}\par\medskip
+
+\end{document}

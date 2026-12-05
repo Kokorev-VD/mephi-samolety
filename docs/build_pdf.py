@@ -497,6 +497,8 @@ def main():
         tex = tex.replace("@@BODY@@", body)
         tex = "% Источники: " + ", ".join(document["sources"]) + "\n% Генератор: docs/build_pdf.py\n" + tex
         target = pdf_path(document).with_suffix(".tex")
+        if target.exists() and any(marker in target.read_text(encoding="utf-8")[:500] for marker in ("Основной редактируемый источник: LaTeX", "Редактируемый источник DOC-08", "Редактируемый LaTeX-источник")):
+            raise SystemExit(f"{target}: редактируемый LaTeX-источник. Используйте sh build_minasov.sh.")
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(tex, encoding="utf-8")
         if not args.tex_only:

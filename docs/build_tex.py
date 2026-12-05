@@ -77,6 +77,11 @@ def main():
         if doc['id'] in records['ROOT_EXPORTS']:
             mappings[(DOCS/doc['sources'][0]).with_suffix('.pdf')] = REPO/records['ROOT_EXPORTS'][doc['id']]
     for _,(src,dst) in SOURCES.items():mappings[(DOCS/src).with_suffix('.pdf')]=(REPO/dst).with_suffix('.pdf')
+    # Preview misreads Cyrillic filenames in GoToR actions; keep an ASCII alias.
+    scmp_alias=REPO/'notes/PUKPO.pdf'
+    mappings[scmp_alias]=scmp_alias
+    id_alias=REPO/'notes/methodology/ID.pdf'
+    mappings[id_alias]=id_alias
     def build(item):
         key,(src,dst)=item;source=DOCS/src;out=BUILD/key.replace('.','_');out.mkdir(exist_ok=True)
         for n in (1,2):
@@ -95,6 +100,8 @@ def main():
         print('Собран '+key,flush=True)
         return record
     with ThreadPoolExecutor(max_workers=3) as executor: report=list(executor.map(build,selected))
+    shutil.copyfile(REPO/'03_ПУКПО_План_управления_конфигурацией/ПУКПО.pdf',scmp_alias)
+    shutil.copyfile(REPO/'notes/methodology/Методика_идентификаторов.pdf',id_alias)
     (BUILD/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
     for src,dst in [
         ('02_Общие_соглашения/Реестр_идентификаторов.csv','notes/methodology/Реестр_идентификаторов.csv'),

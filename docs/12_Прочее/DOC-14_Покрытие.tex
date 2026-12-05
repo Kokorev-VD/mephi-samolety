@@ -1,0 +1,288 @@
+% Источники: 12_Прочее/DOC-14_Покрытие.md
+% Генератор: docs/build_pdf.py
+% Шаблон печатного представления. Содержимое подставляет docs/build_pdf.py.
+\documentclass[12pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage{cmap}
+  \usepackage[T2A]{fontenc}
+  % Tempora retains Times-like text and provides Cyrillic bold/italic shapes.
+  \usepackage{tempora,newtxmath}
+  \DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+  \DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+  \DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+  \DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+  \DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+  \DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}}
+    {\setmainfont{Libertinus Serif}}
+  \IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{Latin Modern Sans}}
+  \IfFontExistsTF{Menlo}{\setmonofont{Menlo}[Scale=MatchLowercase]}
+    {\IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=MatchLowercase]}
+      {\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]}
+        {\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]}}}
+\fi
+\usepackage[russian]{babel}
+\usepackage{geometry}
+\geometry{left=25mm,right=15mm,top=20mm,bottom=20mm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
+\usepackage{graphicx,booktabs,longtable,array,tabularx,calc,etoolbox}
+\newcounter{none} % Pandoc 3.9 uses this counter for unnumbered longtables.
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{longtable}{\small\singlespacing}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{8pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Анализ покрытия требований},pdfauthor={Редактор},pdfsubject={Криптотренажёр mephi-12}}
+\urlstyle{same}
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\listfiles
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  {\large НИЯУ МИФИ\par}
+  \vspace*{3.5cm}
+  {\LARGE\bfseries Анализ покрытия требований\par}
+  \vspace{0.5cm}
+  {\large DOC-14\par}
+  \vspace{0.6cm}
+  {\large Платформа для изучения и практики курса по криптографии\par}
+  {\large Криптотренажёр mephi-12\par}
+  \vspace{0.7cm}
+  {\large Версия 1.3-кандидат\par}
+  {\large Редакция от 05.12.2026\par}
+  \vspace{1cm}
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}Xp{4cm}@{}}
+    \toprule
+    Действие & Роль & Подпись / Дата \\
+    \midrule
+    Разработал & Редактор & \\
+    \addlinespace[6pt]
+    Согласовано & & \\
+    \addlinespace[6pt]
+    Утверждено & & \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+  {\large Москва, 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\section*{Лист регистрации изменений}
+\addcontentsline{toc}{section}{Лист регистрации изменений}
+\begingroup\small\singlespacing
+\noindent
+\begin{tabularx}{\textwidth}{@{}p{1.2cm}p{2cm}p{2.5cm}Xp{1.8cm}@{}}
+\toprule
+Версия & Дата & Роль & Содержание изменения & Утвердил \\
+\midrule
+1.3-кандидат & 05.12.2026 & Редактор & Разделены зарегистрированная база и кандидаты; пересчитаны связи и ограничения покрытия. & \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\clearpage
+\begingroup\small\singlespacing
+\tableofcontents
+\endgroup
+\clearpage
+
+\hypertarget{doc-14-отчёт-о-покрытии-требований}{}
+
+Редакция 1.3-кандидат от 05.12.2026. Ответственная роль --- редактор. Документарный анализ, исполнение тестов не проводилось.
+
+\section{Проверенное множество и правила подсчёта}\label{ux43fux440ux43eux432ux435ux440ux435ux43dux43dux43eux435-ux43cux43dux43eux436ux435ux441ux442ux432ux43e-ux438-ux43fux440ux430ux432ux438ux43bux430-ux43fux43eux434ux441ux447ux451ux442ux430}
+
+\hypertarget{проверенное-множество-и-правила-подсчёта}{}
+
+Инвентаризированы 61 SR, 91 SWR и 44 TC. Матрица содержит 249 строк; строки и уникальные требования --- разные единицы учёта. Сводные упоминания не увеличивают знаменатели.
+
+Канонический источник --- файл с заголовком определения ID; сводная ссылка в другом файле не заменяет его. Все ID ниже явно перечислены, без подразумеваемых пропусков. Пути источников перечислены в DOC-09, адреса определений и происхождение связей сохранены в его CSV. Зарегистрированная база и 16 кандидатов DOC-06.5 разделены ниже.
+
+\subsection{SR}\label{sr}
+
+\hypertarget{sr}{}
+
+SR-001, SR-002, SR-003, SR-004, SR-005, SR-006, SR-007, SR-008, SR-009, SR-010, SR-011, SR-012, SR-013, SR-014, SR-015, SR-016, SR-017, SR-018, SR-019, SR-020, SR-021, SR-022, SR-023, SR-024, SR-025, SR-026, SR-027, SR-028, SR-029, SR-030, SR-031, SR-032, SR-033, SR-034, SR-035, SR-036, SR-037, SR-038, SR-039, SR-040, SR-041, SR-042, SR-043, SR-044, SR-045, SR-046, SR-047, SR-048, SR-049, SR-050, SR-051, SR-052, SR-053, SR-054, SR-055, SR-056, SR-057, SR-058, SR-059, SR-060, SR-061.
+
+\subsection{SWR}\label{swr}
+
+\hypertarget{swr}{}
+
+SWR-001, SWR-002, SWR-003, SWR-004, SWR-005, SWR-006, SWR-007, SWR-008, SWR-009, SWR-010, SWR-011, SWR-012, SWR-013, SWR-014, SWR-015, SWR-016, SWR-017, SWR-018, SWR-019, SWR-020, SWR-021, SWR-022, SWR-023, SWR-024, SWR-025, SWR-026, SWR-027, SWR-028, SWR-029, SWR-030, SWR-031, SWR-032, SWR-033, SWR-034, SWR-035, SWR-036, SWR-037, SWR-038, SWR-039, SWR-040, SWR-041, SWR-042, SWR-043, SWR-044, SWR-045, SWR-046, SWR-047, SWR-048, SWR-049, SWR-050, SWR-051, SWR-052, SWR-053, SWR-054, SWR-055, SWR-056, SWR-057, SWR-058, SWR-059, SWR-060, SWR-061, SWR-062, SWR-063, SWR-064, SWR-065, SWR-066, SWR-067, SWR-068, SWR-069, SWR-070, SWR-071, SWR-072, SWR-073, SWR-074, SWR-075, SWR-076, SWR-077, SWR-078, SWR-079, SWR-080, SWR-081, SWR-082, SWR-083, SWR-084, SWR-085, SWR-086, SWR-087, SWR-088, SWR-089, SWR-090, SWR-091.
+
+\subsection{TC}\label{tc}
+
+\hypertarget{tc}{}
+
+TC-001, TC-002, TC-003, TC-004, TC-005, TC-006, TC-007, TC-008, TC-009, TC-010, TC-011, TC-012, TC-013, TC-014, TC-015, TC-016, TC-017, TC-018, TC-019, TC-020, TC-021, TC-022, TC-023, TC-024, TC-025, TC-026, TC-027, TC-028, TC-029, TC-030, TC-031, TC-032, TC-033, TC-034, TC-035, TC-036, TC-037, TC-038, TC-039, TC-040, TC-041, TC-042, TC-043, TC-044.
+
+\section{Зарегистрированная база и предложения}\label{ux437ux430ux440ux435ux433ux438ux441ux442ux440ux438ux440ux43eux432ux430ux43dux43dux430ux44f-ux431ux430ux437ux430-ux438-ux43fux440ux435ux434ux43bux43eux436ux435ux43dux438ux44f}
+
+\hypertarget{зарегистрированная-база-и-предложения}{}
+
+В неизменённом реестре main зарегистрированы 61 SR, 75 SWR и 44 TC. Отдельно рассматриваются 16 предложений SWR-076--091 из DOC-06.5; их номера ещё не зарегистрированы и подлежат проверке перед принятием. Эта редакция DOC-14 не меняет статус записей реестра.
+
+В зарегистрированной базе все 61 SR и 75 SWR имеют хотя бы одну полную структурную цепочку. Из 16 кандидатов DOC-06.5 десять связаны с существующими TC лишь частично; шесть контрактов математической библиотеки (SWR-086--091) пока не имеют назначенных кейсов. В суммарном знаменателе ниже учитываются 91 SWR, включая кандидатов. Процент этой расширенной выборки нельзя выдавать за утверждённое покрытие зарегистрированной базы.
+
+\section{Структурный RCOV}\label{ux441ux442ux440ux443ux43aux442ux443ux440ux43dux44bux439-rcov}
+
+\hypertarget{структурный-rcov}{}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Домен
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SWR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+TC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SR с цепочкой
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SWR с цепочкой
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+AUTH & 9 & 9 & 5 & 9 & 9 \\
+BDR & 1 & 1 & 1 & 1 & 1 \\
+CFG & 8 & 8 & 8 & 8 & 8 \\
+ELG & 2 & 18 & 2 & 2 & 12 \\
+KNAP & 10 & 16 & 4 & 10 & 16 \\
+SES & 15 & 24 & 18 & 15 & 24 \\
+SYS & 16 & 15 & 6 & 16 & 15 \\
+\end{longtable}
+}
+
+RCOV-SR-struct = число SR с хотя бы одной полной цепочкой / все SR = \textbf{61/61 = 100,0\%}.
+
+RCOV-SWR-struct = число SWR с хотя бы одной полной цепочкой / все SWR = \textbf{85/91 = 93,4\%}.
+
+Полнота структурных пар SR→SWR = пары с назначенным TC / все объявленные пары = \textbf{140/156 = 89,7\%}. Показатель обнаруживает незамкнутые основания у SWR, уже имеющих TC по другому основанию.
+
+Эти показатели включают документированные черновые и непроверенные связи; это лишь наличие структурных путей. Даже полный путь у каждого SR не доказывает покрытие всех его SWR и всех обязанностей внутри SWR. Дополнительная цепочка также не отменяет gap другой обязанности.
+
+\section{Содержательный RCOV и исполнение}\label{ux441ux43eux434ux435ux440ux436ux430ux442ux435ux43bux44cux43dux44bux439-rcov-ux438-ux438ux441ux43fux43eux43bux43dux435ux43dux438ux435}
+
+\hypertarget{содержательный-rcov-и-исполнение}{}
+
+\textbf{RCOV-content не установлен.} Для числителя требуется подтверждение всех обязанностей требования, включая граничные и отрицательные случаи, согласованные с действующим ТЗ. В этой редакции ни одно требование не маркируется автоматически как полностью проверенное по наличию ссылок. Это отсутствие установленной оценки, а не утверждение о нулевом качестве требований. Доля успешно исполненных тестов неприменима: прогонов и протоколов результатов нет.
+
+\section{Открытые вопросы}\label{ux43eux442ux43aux440ux44bux442ux44bux435-ux432ux43eux43fux440ux43eux441ux44b}
+
+\hypertarget{открытые-вопросы}{}
+
+\begin{itemize}
+\item
+  Период планировщика 60 секунд в SWR-052 не имеет отдельного критерия измерения в TC-030; граничный отказ проверяется, период --- нет.
+\item
+  Для каждого unverified требуется разложение текста на отдельные обязанности и сверка с конкретным шагом/ожидаемым исходом TC.
+\item
+  Кейсы выдачи и повторного чтения результата сверяются с неизменённым ТЗ: согласованная запись, WITHHELD до closesAt для студента контрольной, выдача с closesAt, немедленный результат практики и разграничение доступа.
+\item
+  Для базы проверены ID, домены и определения по неизменённому реестру main. SWR-076--091 остаются предложениями DOC-06.5 и требуют регистрации ответственным редактором.
+\item
+  В SWR-091 ещё не согласованы максимальная разрядность и бюджет редакционной генерации. Новые ELG определения остаются кандидатами; структурная цепочка не означает утверждения редакции.
+\end{itemize}
+
+\subsection{Незамкнутые и частичные связи}\label{ux43dux435ux437ux430ux43cux43aux43dux443ux442ux44bux435-ux438-ux447ux430ux441ux442ux438ux447ux43dux44bux435-ux441ux432ux44fux437ux438}
+
+\hypertarget{незамкнутые-и-частичные-связи}{}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1401}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1401}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1401}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1401}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4397}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+SR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SWR
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+TC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Статус
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Причина
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+SR-019 & SWR-076 & TC-015 & partial & Для обязанности «Формирование допустимого условия» назначена карточка «Генерация условия и проверка решения». Полнота всех условий не подтверждена. Существующий TC покрывает только общую операцию; новые количественные границы, отрицательные случаи и детали DTO требуют отдельных кейсов. \\
+SR-019 & SWR-077 & TC-015 & partial & Для обязанности «Разбор ответа без потери точности» назначена карточка «Генерация условия и проверка решения». Полнота всех условий не подтверждена. Существующий TC покрывает только общую операцию; новые количественные границы, отрицательные случаи и детали DTO требуют отдельных кейсов. \\
+SR-019 & SWR-078 & TC-015 & partial & Для обязанности «Привязка к сохранённой задаче» назначена карточка «Генерация условия и проверка решения». Полнота всех условий не подтверждена. Существующий TC покрывает только общую операцию; новые количественные границы, отрицательные случаи и детали DTO требуют отдельных кейсов. \\
+SR-019 & SWR-079 & TC-015 & partial & Для обязанности «Проверка открытого ключа» назначена карточка «Генерация условия и проверка решения». Полнота всех условий не подтверждена. Существующий TC покрывает только общую операцию; новые количественные границы, отрицательные случаи и детали DTO требуют отдельных кейсов. \\
+SR-019 & SWR-080 & TC-015 & partial & Для обязанности «Проверка выбранного показателя» назначена карточка «Генерация условия и проверка решения». Полнота всех условий не подтверждена. Существующий TC покрывает только общую операцию; новые количественные границы, отрицательные случаи и детали DTO требуют отдельных кейсов. \\
+SR-019 & SWR-081 & TC-015 & partial & Для обязанности «Проверка шифротекста» назначена карточка «Генерация условия и проверка решения». Полнота всех условий не подтверждена. Существующий TC покрывает только общую операцию; новые количественные границы, отрицательные случаи и детали DTO требуют отдельных кейсов. \\
+SR-019 & SWR-082 & TC-015 & partial & Для обязанности «Проверка восстановления сообщения» назначена карточка «Генерация условия и проверка решения». Полнота всех условий не подтверждена. Существующий TC покрывает только общую операцию; новые количественные границы, отрицательные случаи и детали DTO требуют отдельных кейсов. \\
+SR-019 & SWR-083 & TC-015 & partial & Для обязанности «Сохранение и выдача вердикта» назначена карточка «Генерация условия и проверка решения». Полнота всех условий не подтверждена. Существующий TC покрывает только общую операцию; новые количественные границы, отрицательные случаи и детали DTO требуют отдельных кейсов. \\
+SR-019 & SWR-086 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-019 & SWR-087 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-019 & SWR-088 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-019 & SWR-089 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-019 & SWR-090 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-019 & SWR-091 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-020 & SWR-084 & TC-016 & partial & Для обязанности «Разрядность и диагностика генерации» назначена карточка «Готовый разбор и условие для самостоятельного решения». Полнота всех условий не подтверждена. Существующий TC покрывает только общую операцию; новые количественные границы, отрицательные случаи и детали DTO требуют отдельных кейсов. \\
+SR-020 & SWR-085 & TC-016 & partial & Для обязанности «Учебный разбор и отдельная практика» назначена карточка «Готовый разбор и условие для самостоятельного решения». Полнота всех условий не подтверждена. Существующий TC покрывает только общую операцию; новые количественные границы, отрицательные случаи и детали DTO требуют отдельных кейсов. \\
+SR-020 & SWR-086 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-020 & SWR-087 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-020 & SWR-088 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-020 & SWR-089 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-020 & SWR-090 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-020 & SWR-091 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-034 & SWR-078 & TC-015 & partial & Для обязанности «Привязка к сохранённой задаче» назначена карточка «Генерация условия и проверка решения». Полнота всех условий не подтверждена. Существующий TC покрывает только общую операцию; новые количественные границы, отрицательные случаи и детали DTO требуют отдельных кейсов. \\
+SR-036 & SWR-052 & TC-030 & partial & Для обязанности «Фоновый контроль» назначена карточка «Полный запрос на границе срока». Полнота всех условий не подтверждена. TC-030 проверяет отказ на границе D при задержанном планировщике; отдельная проверка планового периода 60 секунд не задана. \\
+SR-039 & SWR-077 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-042 & SWR-029 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-061 & SWR-083 & TC-044 & partial & Для обязанности «Сохранение и выдача вердикта» назначена карточка «Отложенная выдача результата студенту». Полнота всех условий не подтверждена. Существующий TC покрывает только общую операцию; новые количественные границы, отрицательные случаи и детали DTO требуют отдельных кейсов. \\
+SR-048 & SWR-040 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+SR-050 & SWR-052 & TC-030 & partial & Для обязанности «Фоновый контроль» назначена карточка «Полный запрос на границе срока». Полнота всех условий не подтверждена. TC-030 проверяет отказ на границе D при задержанном планировщике; отдельная проверка планового периода 60 секунд не задана. \\
+SR-051 & SWR-065 & --- & gap & Связь SR→SWR задана, но TC с согласованным системным основанием не назначена этой обязанности. \\
+\end{longtable}
+}
+
+\section{Порядок закрытия}\label{ux43fux43eux440ux44fux434ux43eux43a-ux437ux430ux43aux440ux44bux442ux438ux44f}
+
+\hypertarget{порядок-закрытия}{}
+
+Назначить отсутствующие связи и уточнить TC для непроверенных обязанностей; проверить соответствие карточек неизменённому ТЗ; повторить документарную инспекцию. После правок пересоздать матрицу и сравнить инвентаризацию. Только отдельный протокол с фактическими результатами может подтвердить исполнение.
+
+
+\end{document}

@@ -1,0 +1,265 @@
+% Источники: 08_Протоколы_формальных_инспекций/DOC-13.3_Протокол_ФИ-СТ.md, 08_Протоколы_формальных_инспекций/DOC-13.3_Протокол_ФИ-СТ_Листы.md
+% Генератор: docs/build_pdf.py
+% Шаблон печатного представления. Содержимое подставляет docs/build_pdf.py.
+\documentclass[12pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage{cmap}
+  \usepackage[T2A]{fontenc}
+  % Tempora retains Times-like text and provides Cyrillic bold/italic shapes.
+  \usepackage{tempora,newtxmath}
+  \DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+  \DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+  \DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+  \DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+  \DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+  \DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}}
+    {\setmainfont{Libertinus Serif}}
+  \IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{Latin Modern Sans}}
+  \IfFontExistsTF{Menlo}{\setmonofont{Menlo}[Scale=MatchLowercase]}
+    {\IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=MatchLowercase]}
+      {\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]}
+        {\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]}}}
+\fi
+\usepackage[russian]{babel}
+\usepackage{geometry}
+\geometry{left=25mm,right=15mm,top=20mm,bottom=20mm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
+\usepackage{graphicx,booktabs,longtable,array,tabularx,calc,etoolbox}
+\newcounter{none} % Pandoc 3.9 uses this counter for unnumbered longtables.
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{longtable}{\small\singlespacing}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{8pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Протокол ФИ-СТ},pdfauthor={Рецензент},pdfsubject={Криптотренажёр mephi-12}}
+\urlstyle{same}
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\listfiles
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  {\large НИЯУ МИФИ\par}
+  \vspace*{3.5cm}
+  {\LARGE\bfseries Протокол ФИ-СТ\par}
+  \vspace{0.5cm}
+  {\large DOC-13.3\par}
+  \vspace{0.6cm}
+  {\large Платформа для изучения и практики курса по криптографии\par}
+  {\large Криптотренажёр mephi-12\par}
+  \vspace{0.7cm}
+  {\large Версия 0.6\par}
+  {\large Редакция от 05.12.2026\par}
+  \vspace{1cm}
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}Xp{4cm}@{}}
+    \toprule
+    Действие & Роль & Подпись / Дата \\
+    \midrule
+    Разработал & Рецензент & \\
+    \addlinespace[6pt]
+    Согласовано & & \\
+    \addlinespace[6pt]
+    Утверждено & & \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+  {\large Москва, 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\section*{Лист регистрации изменений}
+\addcontentsline{toc}{section}{Лист регистрации изменений}
+\begingroup\small\singlespacing
+\noindent
+\begin{tabularx}{\textwidth}{@{}p{1.2cm}p{2cm}p{2.5cm}Xp{1.8cm}@{}}
+\toprule
+Версия & Дата & Роль & Содержание изменения & Утвердил \\
+\midrule
+0.6 & 05.12.2026 & Редактор & Подготовлены протокол и лист сверки DOC-05 v1.3 из main; фактическое решение инспекции ожидается. & \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\clearpage
+\begingroup\small\singlespacing
+\tableofcontents
+\endgroup
+\clearpage
+
+\hypertarget{doc-133-протокол-фи-ст}{}
+
+Редакция 0.6 от 05.12.2026. Статус --- подготовка и документарная сверка; заседание и решение о принятии ожидаются.
+
+\section{Предмет и входные материалы}\label{ux43fux440ux435ux434ux43cux435ux442-ux438-ux432ux445ux43eux434ux43dux44bux435-ux43cux430ux442ux435ux440ux438ux430ux43bux44b}
+
+\hypertarget{предмет-и-входные-материалы}{}
+
+Объект --- DOC-05 «Системные требования», редакция 1.3 от 04.12.2026 из main \texttt{2a25303}, основанная на действующем ТЗ v1.2. Область текущей сверки: сквозные ID, существующие SR-019/SR-020, сохранение результата и его выдача по SR-061. Предметные наблюдения, выбранные вопросы DOC-04 и точный снимок источников приведены в {\hyperlink{приложение-лист-документарной-сверки-системных-требований}{листе проверки}}. Общий порядок задаёт {\href{../06\_Процедура\_формальной\_инспекции/Процедура\_формальной\_инспекции.pdf\#doc-04-процедура-формальной-инспекции-документов}{DOC-04}}.
+
+\section{Роли и фактическое состояние}\label{ux440ux43eux43bux438-ux438-ux444ux430ux43aux442ux438ux447ux435ux441ux43aux43eux435-ux441ux43eux441ux442ux43eux44fux43dux438ux435}
+
+\hypertarget{роли-и-фактическое-состояние}{}
+
+Автор предоставляет проверяемую редакцию и пояснения, рецензенты предъявляют результаты проверки, ведущий организует разбор, секретарь фиксирует фактические решения. Персональные назначения и история подготовки находятся в {\href{../docs/00\_Управление\_проектом/Реестр\_участников\_и\_изменений.md}{трекере участников}}.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6800}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Сведение
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Состояние
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Дата и явка заседания & Ожидают подтверждения \\
+Документные листы & Приложена документарная сверка текущих исходников; независимое рецензирование и полный проход чек-листа ожидаются \\
+Вопрос о проверке выдачи ELG & Зафиксирован вопрос к рассмотрению; решение и номер DEF отсутствуют \\
+Ответственные роли и сроки исправления & Фиксируются для принятых замечаний по фактическому разбору \\
+Решение, повторная проверка, подписи & Ожидают заседания \\
+\end{longtable}
+}
+
+\section{Порядок завершения}\label{ux43fux43eux440ux44fux434ux43eux43a-ux437ux430ux432ux435ux440ux448ux435ux43dux438ux44f}
+
+\hypertarget{порядок-завершения}{}
+
+Ведущий проверяет предъявленный состав входа и полноту выбранных вопросов. Рецензенты представляют заполненные листы. Секретарь записывает решения по каждому рассмотренному вопросу, номера принятых замечаний, сроки и результаты повторной проверки. Решение о принятии DOC-05 оформляется по фактическим материалам заседания. Текущая документарная сверка не подтверждает проведение заседания или исполнение программных проверок.
+
+\section{Листы разбора}\label{ux43bux438ux441ux442ux44b-ux440ux430ux437ux431ux43eux440ux430}
+
+\hypertarget{листы-разбора}{}
+
+Предметные результаты и условие закрытия открытого вопроса находятся в приложенном листе. Принятые дефекты и подписи в этой редакции не назначаются задним числом.
+
+\section{Приложение. Лист документарной сверки системных требований}\label{ux43fux440ux438ux43bux43eux436ux435ux43dux438ux435-ux43bux438ux441ux442-ux434ux43eux43aux443ux43cux435ux43dux442ux430ux440ux43dux43eux439-ux441ux432ux435ux440ux43aux438-ux441ux438ux441ux442ux435ux43cux43dux44bux445-ux442ux440ux435ux431ux43eux432ux430ux43dux438ux439}
+
+\hypertarget{приложение-лист-документарной-сверки-системных-требований}{}
+
+Редакция 0.6 от 05.12.2026. Проверяемый документ --- DOC-05 v1.3 из main \texttt{2a25303}; основание --- ТЗ v1.2 от 04.12.2026. Применены отдельные вопросы DOC-04 v1.1. Выполнена документарная сверка при подготовке протокола с чтением исходников и автоматизированной проверкой ID и ссылок. Независимая инспекция, заседание и решение о принятии этим листом не подтверждаются. DOC-05 и другие документы редакторов сохранены без изменений.
+
+\subsection{Объект и результаты}\label{ux43eux431ux44aux435ux43aux442-ux438-ux440ux435ux437ux443ux43bux44cux442ux430ux442ux44b}
+
+\hypertarget{объект-и-результаты}{}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1917}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2087}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5996}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Вопрос DOC-04
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Результат
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Место и доказательство
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+CL-SR-001 & Соответствует в проверенной части & SR-019 задаёт условие и проверку Эль-Гамаля, SR-020 --- независимую самоподготовку; SR-061 задаёт аудитории и момент выдачи контрольной. Полное раскрытие всех обязательств ТЗ этой строкой не подтверждается. \\
+CL-SR-002 & Проверены ID и домены & Все 61 определения SR уникальны и совпадают с реестром main. У SR-019/SR-020 указаны домен ELG, основания и признаки выполнения; общий приоритет и методы проверки задаёт DOC-05. Полный проход качества каждого требования не заявляется. \\
+CL-SR-005 & Соответствует в выбранной границе & SR-061 различает запись результата, скрытую проекцию до closesAt, выдачу с closesAt, практику, уполномоченные роли и ещё выполняющуюся проверку. Согласованность всех остальных переходов требует отдельного прохода. \\
+CL-SR-006 & Не завершено & Полная проверка измеримости качества и ограничений не проводилась. Детальные границы ELG из кандидата DOC-06.5 являются проектными предложениями и не объявляются содержанием утверждённого DOC-05. \\
+CL-SR-008 & Частично: структурная трассировка & DOC-09 содержит 249 строк: 61 SR, 91 SWR с учётом 16 кандидатов DOC-06.5, 44 TC. У каждого зарегистрированного SR/SWR есть хотя бы одна полная цепочка; это не подтверждает полноту всех обязанностей. Незамкнутые связи раскрыты в DOC-14. \\
+CL-GEN-015 & Соответствует & Дата заседания, явка, решения и подписи не заполнены без фактических сведений; программные прогоны не заявляются. \\
+\end{longtable}
+}
+
+\subsection{Вопрос к рассмотрению}\label{ux432ux43eux43fux440ux43eux441-ux43a-ux440ux430ux441ux441ux43cux43eux442ux440ux435ux43dux438ux44e}
+
+\hypertarget{вопрос-к-рассмотрению}{}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6800}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Поле
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Содержание
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Объект & SR-019 совместно с SR-061; проверочные карточки TC-015 и TC-044 \\
+Наблюдение & TC-015 описывает положительный или отрицательный вердикт и чтение результата, не называя аудиторию и момент относительно closesAt. TC-044 отдельно проверяет скрытую студенческую проекцию. \\
+Возможное последствие & При отдельном чтении TC-015 его ожидаемый результат можно принять за немедленный публичный ответ студенту контрольной. \\
+Предложение к разбору & Подтвердить совместное применение кейсов и отнести предметный вердикт TC-015 к внутреннему результату либо разрешённой аудитории/моменту. При необходимости редактор DOC-10 уточняет кейс. \\
+Классификация, номер DEF и решение & Ожидают фактического рассмотрения; вопрос не объявлен принятым дефектом \\
+Ответственная роль, срок и повторная проверка & Фиксируются при принятии решения; исправление чужого документа этой редакцией не выполнялось \\
+\end{longtable}
+}
+
+\subsection{Граница этой сверки}\label{ux433ux440ux430ux43dux438ux446ux430-ux44dux442ux43eux439-ux441ux432ux435ux440ux43aux438}
+
+\hypertarget{граница-этой-сверки}{}
+
+Остальные вопросы DOC-04 требуют отдельного прохода рецензентов. Автоматическая проверка уникальности и ссылок не является формальным решением об отсутствии содержательных дефектов. Кандидаты SWR-076--091 не зарегистрированы в общем реестре и не изменяют проверяемую редакцию DOC-05. Содержательные пробелы и частичные связи представлены в DOC-14. Листы других участников относятся к своим снимкам и не переобъявляются результатами проверки этой редакции.
+
+\subsection{Снимок проверенных источников}\label{ux441ux43dux438ux43cux43eux43a-ux43fux440ux43eux432ux435ux440ux435ux43dux43dux44bux445-ux438ux441ux442ux43eux447ux43dux438ux43aux43eux432}
+
+\hypertarget{снимок-проверенных-источников}{}
+
+SHA-256 вычислен после нормализации переводов строк CRLF → LF (UTF-8). Четыре группы по 16 знаков соединяются при сверке. Сам лист исключён из списка хеширования.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6800}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Источник
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SHA-256
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{\href{../02\_Техническое\_задание/Техническое\_задание.pdf\#doc-02-техническое-задание}{DOC-02 Техническое задание}} & \texttt{4507f9a6de1936b6} \texttt{fabf8468e39450b3} \texttt{0fa97eb16fcc738b} \texttt{e39d9838bb49493a} \\
+{\href{../04\_Системные\_требования/DOC-05\_Системные\_требования.pdf\#doc-05-системные-требования}{DOC-05 Системные требования}} & \texttt{a293e93d588c0a66} \texttt{78d72161bf8772a2} \texttt{bfe662d6832acc25} \texttt{4290cbee4033711f} \\
+{\href{../04\_Системные\_требования/DOC-05\_Системные\_требования.pdf\#doc-05-платформенные-и-предметные-требования}{Платформенные и предметные требования}} & \texttt{0aaf71dfeb5881eb} \texttt{733973cfd6e95c2e} \texttt{d3c9dcded3cab02c} \texttt{34e4e846f4d4919d} \\
+{\href{../04\_Системные\_требования/DOC-05\_Системные\_требования.pdf\#doc-05-требования-к-сессиям-задач}{Сессии задач}} & \texttt{469d3464e1abbf7b} \texttt{3092735ee012e21a} \texttt{b18860a70718c8ab} \texttt{bb7e97ac378a95c5} \\
+{\href{../06\_Процедура\_формальной\_инспекции/Процедура\_формальной\_инспекции.pdf\#приложение-а-чек-листы-документов}{Вопросы DOC-04}} & \texttt{7a9fa2eaaa98a035} \texttt{4aca0d45840ae2ea} \texttt{d5236ac65721093f} \texttt{014c2a568faffe49} \\
+{\href{../07\_Программные\_требования/DOC-06.5\_Эль-Гамаль\_и\_матбиблиотека.pdf\#doc-065-эль-гамаль-и-математическая-библиотека}{DOC-06.5 Эль-Гамаль и матбиблиотека}} & \texttt{54ae4b79a7d20da7} \texttt{7611c9b2a0bf652e} \texttt{4c4e6f81cabde611} \texttt{9b0381d4a67eab4d} \\
+{\href{../10\_Верификация\_и\_тестирование/DOC-10\_План\_верификации.pdf\#doc-10-план-верификации-программного-обеспечения}{DOC-10 План верификации}} & \texttt{92ca5d9c8a3a9014} \texttt{09f35651a9367b03} \texttt{27965a6a4315224e} \texttt{697e10e4954ab985} \\
+{\href{../10\_Верификация\_и\_тестирование/DOC-10\_План\_верификации.pdf\#doc-10-верификация-сессий-задач-и-планировщика}{Кейсы сессий}} & \texttt{122dd9fab303bda0} \texttt{51b30e721d1a9ec7} \texttt{0a2a3fa6a9cb4ae9} \texttt{e5879551d7a4bf98} \\
+{\href{../docs/05\_Трассировка/DOC-09\_Матрица.csv}{DOC-09 Матрица}} & \texttt{42a60a75576140a1} \texttt{d3c1683fc5a5fbdd} \texttt{370d5b4ca2495921} \texttt{3ec26f03870ea4e2} \\
+{\href{../docs/02\_Общие\_соглашения/Реестр\_идентификаторов.csv}{Реестр идентификаторов}} & \texttt{6ef5c176a529f86b} \texttt{c216e5e8c7a1d2a0} \texttt{cedcd12e8122c145} \texttt{15ff299eca4a8e22} \\
+\end{longtable}
+}
+
+
+\end{document}

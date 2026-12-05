@@ -1,0 +1,172 @@
+% Основной редактируемый источник: LaTeX. Сборка: build_minasov.sh.
+\documentclass[12pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage{cmap}
+  \usepackage[T2A]{fontenc}
+  % Tempora retains Times-like text and provides Cyrillic bold/italic shapes.
+  \usepackage{tempora,newtxmath}
+  \DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+  \DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+  \DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+  \DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+  \DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+  \DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+  \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}}
+    {\setmainfont{Libertinus Serif}}
+  \IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{Latin Modern Sans}}
+  \IfFontExistsTF{Menlo}{\setmonofont{Menlo}[Scale=MatchLowercase]}
+    {\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]}
+\fi
+\usepackage[russian]{babel}
+\usepackage{geometry}
+\geometry{left=25mm,right=15mm,top=20mm,bottom=20mm}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
+\usepackage{graphicx,booktabs,longtable,array,tabularx,calc,etoolbox}
+\newcounter{none} % Pandoc 3.9 uses this counter for unnumbered longtables.
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.25cm,itemsep=2pt,topsep=4pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\AtBeginEnvironment{longtable}{\small\singlespacing}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{8pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\usepackage{xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Протокол и материалы инспекции ПУКПО},pdfauthor={Секретарь инспекции},pdfsubject={Криптотренажёр mephi-12}}
+\urlstyle{same}
+\pagestyle{plain}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\listfiles
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  {\large НИЯУ МИФИ\par}
+  \vspace*{3.5cm}
+  {\LARGE\bfseries Протокол и материалы инспекции ПУКПО\par}
+  \vspace{0.5cm}
+  {\large DOC-13.2\par}
+  \vspace{0.6cm}
+  {\large Платформа для изучения и практики курса по криптографии\par}
+  {\large Криптотренажёр mephi-12\par}
+  \vspace{0.7cm}
+  {\large Версия 0.2\par}
+  {\large Редакция от 05.12.2026\par}
+  \vspace{1cm}
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}Xp{4cm}@{}}
+    \toprule
+    Действие & Роль & Подпись / Дата \\
+    \midrule
+    Разработал & Секретарь инспекции & \\
+    \addlinespace[6pt]
+    Согласовано & & \\
+    \addlinespace[6pt]
+    Утверждено & & \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+  {\large Москва, 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\section*{Лист регистрации изменений}
+\addcontentsline{toc}{section}{Лист регистрации изменений}
+\begingroup\small\singlespacing
+\noindent
+\begin{tabularx}{\textwidth}{@{}p{1.2cm}p{2cm}p{2.5cm}Xp{1.8cm}@{}}
+\toprule
+Версия & Дата & Роль & Содержание изменения & Утвердил \\
+\midrule
+0.2 & 05.12.2026 & Секретарь инспекции & Подготовлена форма секретаря и связь с документными листами проверки. & \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\clearpage
+\begingroup\small\singlespacing
+\tableofcontents
+\endgroup
+\clearpage
+
+% Содержательная часть DOC-13.2; включается при подготовке самостоятельного исходника.
+\section{Предмет и статус записи}
+Запись DOC-13.2 относится к инспекции плана управления конфигурацией DOC-03.
+Настоящая редакция содержит паспорт входа, форму секретаря и ссылки на результаты
+документарной проверки. Решение участников заседания учитывается отдельно.
+Дата подготовки записи --- 05.12.2026; плановые сроки прежнего расписания
+сохраняются в проектном трекере.
+
+Общий порядок задаёт DOC-04 версии 1.1. К этому протоколу прилагается раздел
+«ПУКПО» документа «Листы проверки авторского вклада». В нём указаны применённые
+вопросы CL-CM, точная редакция источника, доказательства и открытые замечания.
+Сам протокол фиксирует ход и решение рассмотрения; содержательные наблюдения
+остаются в листе проверяемого документа.
+
+\section{Паспорт входных материалов}
+\begin{longtable}{@{}p{4.3cm}p{11.3cm}@{}}
+\toprule Поле & Значение \\
+\midrule\endhead
+Объект & DOC-03 «План управления конфигурацией программного обеспечения» \\
+Проверяемый источник & \path{docs/03_ПУКПО_План_управления_конфигурацией/DOC-03_ПУКПО.tex} \\
+Связанные материалы & Методика идентификаторов, реестр ID, DOC-04, порядок сборки и оглавление комплекта \\
+Точный снимок & Манифест исходников и контрольные суммы в приложенных листах \\
+Вид проведённой проверки & Документарная проверка текста и связей; результаты записаны по фактическому выполнению \\
+Дата, место и явка заседания & Данные участниками не представлены \\
+Решение о принятии и подписи & Оформляются уполномоченными участниками по факту рассмотрения \\
+\bottomrule
+\end{longtable}
+
+\section{Роли и работа секретаря}
+Автор предоставляет исходники и пояснения к ним. Ведущий определяет вход,
+независимость рецензентов и состав вопросов. Рецензенты предъявляют заполненные
+листы. Секретарь связывает каждую запись с объектом и точным снимком,
+фиксирует ход обсуждения, фактическое решение по находке и результаты повторной
+проверки. Персональные назначения находятся в проектном трекере.
+
+При принятии замечания секретарь выдаёт номер DEF по действующему реестру,
+записывает серьёзность, тип, ответственную роль, срок и условие закрытия.
+Первоначальный лист сохраняется. Исправление предъявляется новым снимком;
+подтверждение закрытия поступает от независимого рецензента.
+
+\section{Сведения заседания}
+\noindent\begin{tabularx}{\textwidth}{@{}p{5cm}X@{}}
+\toprule Сведение & Запись по факту \\
+\midrule
+Дата, время, место & \rule{6cm}{0.3pt} \\
+Участники по ролям и явка & \rule{6cm}{0.3pt} \\
+Предъявленная редакция и снимок & \rule{6cm}{0.3pt} \\
+Применённые листы & \rule{6cm}{0.3pt} \\
+Принятые замечания и номера DEF & \rule{6cm}{0.3pt} \\
+Сроки и ответственные роли & \rule{6cm}{0.3pt} \\
+Независимая проверка исправлений & \rule{6cm}{0.3pt} \\
+Решение, основание, подписи & \rule{6cm}{0.3pt} \\
+\bottomrule
+\end{tabularx}
+
+\section{Правило завершения}
+Применяются критерии DOC-04. При проверенном обязательном объёме и подтверждённом
+закрытии принятых замечаний возможен итог «ПРИНЯТО». При открытых только Minor
+с назначенными условиями закрытия возможен итог «ПРИНЯТО С ЗАМЕЧАНИЯМИ».
+Открытый Major или непроверенный обязательный объём требует доработки.
+Заключение относится к проверенному тексту. Решение команды о принятии,
+явка и подписи заполняются на основании фактических записей участников.
+
+
+\end{document}

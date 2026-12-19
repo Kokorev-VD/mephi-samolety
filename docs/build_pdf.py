@@ -25,8 +25,9 @@ DOCUMENTS = [{'id': 'DOC-03',
   'sources': ['03_ПУКПО_План_управления_конфигурацией/DOC-03_ПУКПО.md'],
   'change_author': 'Редактор'},
  {'id': 'DOC-02',
+  'draft': True,
   'version': '1.2',
-  'date': '04.12.2026',
+  'date': '19.12.2026',
   'title': 'Техническое задание',
   'author': 'Редактор',
   'change': 'Учтены замечания feedback/1.md: сквозные ID и отдельный домен, разделение описаний системы и проектных '
@@ -34,8 +35,9 @@ DOCUMENTS = [{'id': 'DOC-03',
   'sources': ['02_Техническое_задание/DOC-02_Техническое_задание.md'],
   'change_author': 'Редактор'},
  {'id': 'DOC-05',
+  'draft': True,
   'version': '1.3',
-  'date': '04.12.2026',
+  'date': '19.12.2026',
   'title': 'Системные требования к учебной платформе',
   'author': 'Редактор',
   'change_author': 'Редактор',
@@ -87,6 +89,13 @@ DOCUMENTS = [{'id': 'DOC-03',
   'change': 'Учтены замечания feedback/1.md: сквозные ID и отдельный домен, разделение описаний системы и проектных '
             'записей, согласование выдачи результатов.',
   'sources': ['07_Программные_требования/DOC-06.3_Ранцевые_криптосистемы.md']},
+ {'id': 'DOC-06.5',
+  'draft': True,
+  'version': '1.4-кандидат',
+  'date': '19.12.2026',
+  'title': 'Эль-Гамаль и математическая библиотека',
+  'author': 'Редактор',
+  'sources': ['07_Программные_требования/DOC-06.5_Эль-Гамаль_и_матбиблиотека.md']},
  {'id': 'DOC-07',
   'version': '1.1',
   'date': '04.12.2026',
@@ -191,8 +200,9 @@ DOCUMENTS = [{'id': 'DOC-03',
   'sources': ['08_Протоколы_формальных_инспекций/DOC-13.4_Рецензия_Георгиева.md'],
   'change_author': 'Редактор'},
  {'id': 'DOC-04',
+  'draft': True,
   'version': '1.1',
-  'date': '04.12.2026',
+  'date': '19.12.2026',
   'title': 'Общая процедура инспекции документов',
   'author': 'Редактор',
   'change_author': 'Редактор',
@@ -230,6 +240,7 @@ ROOT_EXPORTS = {'DOC-03': '03_ПУКПО_План_управления_конф�
  'DOC-06': '07_Программные_требования/DOC-06_Программные_требования.pdf',
  'DOC-06.6': '07_Программные_требования/DOC-06.6_Конфигурации_и_модерация.pdf',
  'DOC-06.2': '07_Программные_требования/DOC-06.2_Сессии_задач_и_планировщик.pdf',
+ 'DOC-06.5': '07_Программные_требования/DOC-06.5_Эль-Гамаль_и_матбиблиотека.pdf',
  'DOC-06.3': '07_Программные_требования/DOC-06.3_Ранцевые_криптосистемы.pdf',
  'DOC-07': '09_Архитектура_и_API/DOC-07_Архитектура.pdf',
  'DOC-08': '09_Архитектура_и_API/DOC-08_Справочник_API.pdf',
@@ -311,6 +322,12 @@ def remap_link(target, origin, document, owners, headings):
         return target
     dest = (origin.parent / unquote(parsed.path)).resolve() if parsed.path else origin
     fragment = unquote(parsed.fragment)
+    # Preserve the ASCII paths used by build_tex.py for macOS Preview.
+    if document["id"] == "DOC-04" and not fragment:
+        alias = {"DOC-03_ПУКПО.md": "notes/PUKPO.pdf",
+                 "Методика_идентификаторов.md": "notes/methodology/ID.pdf"}.get(dest.name)
+        if alias and (REPO / alias).is_file():
+            return Path(os.path.relpath(REPO / alias, pdf_path(document).parent)).as_posix()
     owner = owners.get(dest)
     if owner:
         anchor = fragment or headings[dest]
@@ -385,7 +402,9 @@ def transform(value, origin, document, owners, headings):
                 return node["c"][1]
             return words(node.get("c", []))
 
-        if count == 2:
+        if document["id"] == "DOC-04" and count == 3 and rows and "Вопрос" in words(rows[0][1][0][-1]):
+            widths = [0.42, 0.13, 0.45]
+        elif count == 2:
             widths = [0.32, 0.68]
         elif count == 3 and rows and "HTTP" in words(rows[0][1][0][-1]):
             widths = [0.10, 0.34, 0.56]
@@ -455,6 +474,8 @@ def main():
             path = (ROOT / source).resolve()
             ast = copy.deepcopy(asts[path])
             blocks = []
+            if document["id"] == "DOC-04" and source.endswith("Форма_листа_проверки.md"):
+                blocks.append({"t": "RawBlock", "c": ["latex", r"\clearpage"]})
             for block_index, block in enumerate(ast["blocks"]):
                 if block["t"] != "Header":
                     alias = standalone_anchor(block)
@@ -492,6 +513,17 @@ def main():
                   "CHANGE_AUTHOR": document.get("change_author", document["author"]),
                   "CHANGE": document.get("change", "Уточнены правила и контракты; расширено описание сценариев; подготовлена печатная редакция.")}
         tex = template
+        if document["id"] == "DOC-02":
+            tex = tex.replace(r"\setcounter{tocdepth}{2}", r"\setcounter{tocdepth}{3}")
+        if document.get("draft"):
+            # Черновые правки не регистрируются как принятые изменения.
+            tex = tex.replace("Версия @@VERSION@@", "Рабочий проект")
+            start = tex.index(r"\section*{Лист регистрации изменений}")
+            end = tex.rindex(r"\begingroup", start, tex.index(r"\tableofcontents"))
+            tex = tex[:start] + tex[end:]
+            tex = tex.replace(r"\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]",
+                              r"\IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=MatchLowercase]}"
+                              r"{\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]}")
         for key, value in values.items():
             tex = tex.replace("@@" + key + "@@", escape(value))
         tex = tex.replace("@@BODY@@", body)
@@ -540,11 +572,6 @@ def main():
                     raise SystemExit("Не собран " + target.name)
                 compiled_pdf = outdir / target.with_suffix(".pdf").name
             shutil.copyfile(compiled_pdf, pdf_path(document))
-        if "root_pdf" in document and document["id"] == "DOC-05":
-            alias = REPO / "04_Системные_требования/Системные_требования.tex"
-            shutil.copyfile(target, alias)
-            if not args.tex_only:
-                shutil.copyfile(pdf_path(document), alias.with_suffix(".pdf"))
         report.append({"id": document["id"], "tex": str(target.relative_to(REPO)),
                        "pdf": str(pdf_path(document).relative_to(REPO)), "sources": document["sources"]})
         print(document["id"] + ": " + str(target.relative_to(REPO)), flush=True)
